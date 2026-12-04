@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026-12-04 — AI ROI Evidence</title>
+<meta name="description" content="A running log of verified evidence that non-software corporations are getting top-line revenue impact from AI.">
+<style>
+:root {
+  color-scheme: light;
+  --surface-1: #fcfcfb;
+  --surface-2: #f4f3f0;
+  --border: #dedcd6;
+  --border-strong: #c3c1b9;
+  --text-primary: #0b0b0b;
+  --text-secondary: #52514e;
+  --text-muted: #78766f;
+  --good: #0ca30c;
+  --critical: #d03b3b;
+  --shape-s3: #2a78d6;
+  --shape-s3-candidate: #2a78d6;
+  --shape-s2: #eb6834;
+  --shape-s1: #1baf7a;
+  --shape-c1: #5c6672;
+  --shape-c2: #5c6672;
+  --shape-c3: #5c6672;
+  --shape-c4: #5c6672;
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) {
+    color-scheme: dark;
+    --surface-1: #1a1a19;
+    --surface-2: #232322;
+    --border: #383835;
+    --border-strong: #4d4c48;
+    --text-primary: #ffffff;
+    --text-secondary: #c3c2b7;
+    --text-muted: #99978d;
+    --shape-s3: #3987e5;
+    --shape-s3-candidate: #3987e5;
+    --shape-s2: #d95926;
+    --shape-s1: #199e70;
+    --shape-c1: #8b95a3;
+    --shape-c2: #8b95a3;
+    --shape-c3: #8b95a3;
+    --shape-c4: #8b95a3;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --surface-1: #1a1a19;
+  --surface-2: #232322;
+  --border: #383835;
+  --border-strong: #4d4c48;
+  --text-primary: #ffffff;
+  --text-secondary: #c3c2b7;
+  --text-muted: #99978d;
+    --shape-s3: #3987e5;
+    --shape-s3-candidate: #3987e5;
+    --shape-s2: #d95926;
+    --shape-s1: #199e70;
+    --shape-c1: #8b95a3;
+    --shape-c2: #8b95a3;
+    --shape-c3: #8b95a3;
+    --shape-c4: #8b95a3;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--surface-1);
+  color: var(--text-primary);
+  font: 16px/1.6 ui-sans-serif, -apple-system, "Segoe UI", Inter, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+.wrap { max-width: 1080px; margin: 0 auto; padding: 40px 24px 96px; }
+a { color: inherit; }
+
+header.masthead { border-bottom: 1px solid var(--border); padding-bottom: 28px; margin-bottom: 32px; }
+.eyebrow { font-size: 12px; letter-spacing: .09em; text-transform: uppercase; color: var(--text-muted); font-weight: 600; }
+h1 { font-size: clamp(26px, 4vw, 38px); line-height: 1.15; margin: 10px 0 12px; letter-spacing: -.02em; }
+.standfirst { color: var(--text-secondary); max-width: 68ch; margin: 0 0 18px; }
+.meta-row { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 13px; color: var(--text-muted); align-items: center; }
+.btn {
+  font: inherit; font-size: 13px; padding: 5px 12px; border-radius: 999px;
+  border: 1px solid var(--border-strong); background: var(--surface-1);
+  color: var(--text-secondary); cursor: pointer;
+}
+.btn:hover { border-color: var(--text-muted); color: var(--text-primary); }
+
+/* ---- stat tiles: a hero number needs no plot, so no hover layer here ---- */
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 0 0 14px; }
+.tile { background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; }
+.tile .k { font-size: 11px; letter-spacing: .07em; text-transform: uppercase; color: var(--text-muted); font-weight: 600; display: flex; align-items: center; gap: 7px; }
+.tile .v { font-size: 30px; font-weight: 650; letter-spacing: -.02em; margin-top: 6px; font-variant-numeric: tabular-nums; }
+.tile .s { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+.swatch { width: 9px; height: 9px; border-radius: 2px; flex: none; }
+.swatch.hollow { background: transparent !important; border: 2px dashed currentColor; width: 10px; height: 10px; }
+
+.filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 24px 0 8px; align-items: center; }
+.filters .lab { font-size: 12px; text-transform: uppercase; letter-spacing: .07em; color: var(--text-muted); font-weight: 600; margin-right: 4px; }
+.chip {
+  font: inherit; font-size: 13px; padding: 5px 13px; border-radius: 999px; cursor: pointer;
+  border: 1px solid var(--border-strong); background: var(--surface-1); color: var(--text-secondary);
+  display: inline-flex; align-items: center; gap: 7px;
+}
+.chip[aria-pressed="true"] { background: var(--text-primary); color: var(--surface-1); border-color: var(--text-primary); }
+.chip[aria-pressed="true"] .swatch.hollow { border-color: var(--surface-1); }
+
+.daygroup { margin-top: 34px; }
+.dayhead { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; border-bottom: 1px solid var(--border); padding-bottom: 7px; margin-bottom: 16px; }
+.dayhead h2 { font-size: 15px; margin: 0; letter-spacing: .02em; font-variant-numeric: tabular-nums; }
+.dayhead .perma { font-size: 12px; color: var(--text-muted); text-decoration: none; }
+.dayhead .perma:hover { color: var(--text-primary); text-decoration: underline; }
+
+.card {
+  background: var(--surface-2); border: 1px solid var(--border);
+  border-left: 3px solid var(--accent); border-radius: 10px;
+  padding: 16px 18px; margin-bottom: 12px;
+}
+.card.candidate { border-left-style: dashed; }
+.card.counter { border-left-color: var(--critical); }
+.card-top { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 8px; }
+.company { font-weight: 650; font-size: 17px; letter-spacing: -.01em; }
+.sector { font-size: 13px; color: var(--text-muted); }
+.tag {
+  font-size: 11px; font-weight: 650; letter-spacing: .05em; text-transform: uppercase;
+  padding: 3px 8px; border-radius: 5px; border: 1px solid var(--border-strong);
+  color: var(--text-secondary); background: var(--surface-1); display: inline-flex; align-items: center; gap: 6px;
+}
+.tag.shape { border-color: var(--accent); }
+.tag.counter { border-color: var(--critical); color: var(--critical); }
+.claim { font-size: 16px; margin: 0 0 12px; }
+dl.fields { display: grid; grid-template-columns: 132px 1fr; gap: 5px 16px; margin: 0; font-size: 14px; }
+dl.fields dt { color: var(--text-muted); font-size: 12px; text-transform: uppercase; letter-spacing: .05em; font-weight: 600; padding-top: 3px; }
+dl.fields dd { margin: 0; color: var(--text-secondary); }
+dl.fields dd strong { color: var(--text-primary); font-weight: 600; }
+@media (max-width: 620px) { dl.fields { grid-template-columns: 1fr; gap: 1px 0; } dl.fields dt { padding-top: 9px; } }
+
+.assessment { background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 16px 20px 18px; margin-bottom: 12px; }
+.assessment h3 { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--text-muted); margin: 0 0 10px; }
+.assessment p { margin: 0 0 11px; color: var(--text-secondary); font-size: 15px; line-height: 1.62; }
+.assessment > *:last-child { margin-bottom: 0; }
+.assessment h4 {
+  font-size: 11.5px; text-transform: uppercase; letter-spacing: .07em; font-weight: 700;
+  color: var(--text-muted); margin: 20px 0 8px; padding-top: 13px;
+  border-top: 1px solid var(--border);
+}
+.assessment h4:first-of-type { margin-top: 14px; }
+.assessment ul { margin: 0 0 11px; padding-left: 0; list-style: none; }
+.assessment li {
+  position: relative; margin: 0 0 8px; padding-left: 17px;
+  color: var(--text-secondary); font-size: 15px; line-height: 1.58;
+}
+.assessment li:last-child { margin-bottom: 0; }
+.assessment li::before {
+  content: ""; position: absolute; left: 3px; top: .62em;
+  width: 5px; height: 5px; border-radius: 50%; background: var(--text-muted); opacity: .55;
+}
+.assessment strong { color: var(--text-primary); font-weight: 650; }
+.assessment code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .89em;
+  background: var(--surface-1); border: 1px solid var(--border);
+  border-radius: 4px; padding: 1px 5px; color: var(--text-primary);
+  font-variant-numeric: tabular-nums; white-space: nowrap;
+}
+.assessment .callout {
+  border-left: 3px solid var(--text-muted);
+  background: var(--surface-1); border-radius: 0 7px 7px 0;
+  padding: 11px 15px; margin: 0 0 13px;
+  color: var(--text-primary); font-size: 15.5px; line-height: 1.55;
+}
+.empty-note { color: var(--text-muted); font-style: italic; font-size: 15px; }
+.appendix-rule { margin: 26px 0 14px; padding: 9px 14px; border: 1px dashed var(--border-strong); border-radius: 8px; font-size: 13px; color: var(--text-muted); }
+.appendix-rule[data-ledger="cost"] { border-color: var(--shape-c4); border-left-width: 3px; border-left-style: solid; }
+.costmatrix { margin: 0 0 16px; }
+.costmatrix table { border-collapse: collapse; font-size: 13px; }
+.costmatrix caption { caption-side: top; text-align: left; color: var(--text-muted); font-size: 12px; padding-bottom: 7px; }
+.costmatrix th, .costmatrix td { border: 1px solid var(--border); padding: 8px 14px; text-align: left; }
+.costmatrix thead th { font-size: 11px; letter-spacing: .07em; text-transform: uppercase; color: var(--text-muted); }
+.costmatrix tbody th { font-weight: 550; color: var(--text-secondary); background: var(--surface-2); }
+.costmatrix .mv { font-size: 20px; font-weight: 650; font-variant-numeric: tabular-nums; }
+.costmatrix .mk { font-size: 11px; color: var(--shape-c4); font-weight: 650; letter-spacing: .04em; }
+
+table.tv { border-collapse: collapse; width: 100%; font-size: 13.5px; margin-top: 10px; }
+table.tv th, table.tv td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+table.tv th { color: var(--text-muted); font-size: 11px; text-transform: uppercase; letter-spacing: .06em; }
+#tableview[hidden] { display: none; }
+
+footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--border); font-size: 13px; color: var(--text-muted); }
+footer a { color: var(--text-secondary); }
+.dayindex { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.dayindex a { font-size: 12px; font-variant-numeric: tabular-nums; padding: 3px 9px; border: 1px solid var(--border); border-radius: 6px; text-decoration: none; color: var(--text-secondary); }
+.dayindex a:hover { border-color: var(--text-muted); color: var(--text-primary); }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="masthead">
+  <div class="eyebrow"><a href="../index.html">← All days</a></div>
+  <h1>2026-12-04</h1>
+  <p class="standfirst">5
+  revenue finding(s) in the main log, 3 in the cost ledger.</p>
+</header>
+<div class="assessment"><h3>Assessment</h3><div class="callout">Eight findings, <strong>no S3 for the eleventh consecutive run</strong>, and the week&#x27;s real event is in the cost ledger: <strong>TD</strong> beat its AI target by <code>67%</code>, raised the 2029 number to <code>$1.5B+</code>, and in doing so deleted the revenue half of it.</div>
+<p>This run covers the seven days since <code>2026-11-27</code>; the Canadian banks&#x27; fiscal-year close and the US grocery quarter both landed inside it. Every figure below was read in a document retrieved this run - the TD numbers extracted from TD&#x27;s own slide PDF, the Adobe figures from Adobe&#x27;s own release, the four bank and grocery quotes from full transcripts.</p>
+<h4>Sources read</h4>
+<ul><li><strong>TD Bank Group</strong> - Q4 F&#x27;26 deck and call, <code>3 Dec</code>. &quot;$334MM Delivered in AI Value in F&#x27;26, exceeding target of ~$200MM&quot;; medium-term F&#x27;29 AI Value &quot;$1.5B+&quot;, captioned &quot;Previously $1B&quot;. The four named drivers are <em>Personalized marketing</em>, <em>Mortgage offer optimization</em>, <em>Cards preapprovals</em>, <em>Insurance pricing</em> - all revenue mechanisms - and not one dollar is assigned to revenue. Separately <code>~$4B</code> of structural cost savings by F&#x27;29 with an &quot;AI &amp; Automation&quot; bucket of <code>$800MM+</code>. The earnings news release contains no AI figure at all.</li><li><strong>Royal Bank of Canada</strong> - Q4 2026 call, <code>3 Dec</code>. McKay: &quot;$330 million of enterprise value generated this year alone&quot;, &quot;on track to achieve our target of $700 million-$1 billion&quot; by end-F&#x27;27. No revenue/cost split. Adoption metrics offered instead: &quot;over 1 million hours&quot; liberated, <code>87m</code> lines of AI-generated code.</li><li><strong>BMO Financial Group</strong> - Q4 2026 call, <code>2 Dec</code>. &quot;already delivered over 10% of our fiscal 2030 target&quot; and &quot;highly confident in achieving the $1 billion&quot;. One quantified outcome: &quot;Agentic AI credit card servicing is reducing average call handle time by 25%&quot;. <code>SmartDecision</code> and <code>Lumi</code> both absent from the call.</li><li><strong>CIBC</strong> - Q4 2026 call, <code>3 Dec</code>. Culham: &quot;Cortex... has enabled more than 21 million client interactions and driven 130,000 account openings to date&quot;. <code>AdvisorAssist</code> appears nowhere, at the exact checkpoint two prior entries here named for it.</li><li><strong>Kroger</strong> - Q3 2026 call, <code>3 Dec</code>. Foran: &quot;More than 2 million customers have used our Kroger AI Shopping Assistant&quot;. Kennerley: &quot;when we see them using it, it drives bigger baskets&quot; - no quantity. Identicals ex-fuel <code>+0.1%</code>; Retail Media <code>+27%</code>.</li><li><strong>Adobe Analytics</strong> - Cyber Monday release, <code>1 Dec</code>. AI traffic <code>+91%</code> YoY, converting <code>72%</code> better than non-AI traffic against <code>17%</code> a year ago, and generating <code>103%</code> more revenue per visit against <code>35%</code>. Cyber Monday <code>$15.6bn</code>, <code>+9.5%</code>.</li><li><strong>Deutsche Telekom</strong> - capital-markets release, <code>5 Oct</code>, two months old and unlogged. <code>~250m euros</code> of AI-related revenue expected outside the US in 2026, <code>~800m euros</code> by 2030, against <code>~2.5bn euros</code> of indirect-cost savings by 2030.</li></ul>
+<div class="callout">The pattern, and it is now the sharpest version of it in five months: when a non-tech incumbent finally publishes a number large enough to matter, the number is a composite, and the composite is defined so that the revenue inside it never has to be shown.</div>
+<p>TD is the case that proves the mechanism. Its own footnote defines AI Value as &quot;benefits from revenue growth, expense reduction, and cost avoidance&quot;, its own slide names four revenue drivers, and its own August framing split the <code>$1bn</code> into <code>$500m</code> of revenue uplift and <code>$500m</code> of cost savings. At the FY close the split is gone, the target is <code>$1.5B+</code>, and AI&#x27;s cost contribution has been given a separate <code>$800MM+</code> home inside a different programme - which is what a firm does when the cost number is defensible and the revenue number is not.</p>
+<p>Three of the four Canadian banks now run the same construct and none of them decomposes it. TD <code>$334m</code>, RBC <code>$330m</code>, BMO&#x27;s <code>&gt;10%</code> of <code>$1bn</code>: roughly <code>$700m</code> of claimed AI value across three banks in one week, and zero dollars of disclosed AI revenue.</p>
+<h4>Near-misses deliberately not logged</h4>
+<ul><li><strong>S3 insurance: new-risk-class SKUs</strong> - <strong>Coalition</strong> unveiled affirmative AI coverage endorsements on <code>2 Dec</code>, including AI regulatory exposure and LLMjacking. Failed the capability gate and the AI-as-capability test: this is insurance sold <em>against</em> AI risk, demand created by AI existing, not revenue produced by the insurer&#x27;s own AI deployment. <strong>Markel</strong>&#x27;s Marine War Breach Agent is an underwriter tool with no result attached.</li><li><strong>S3 telecom: AI-enabled SKU with no predecessor</strong> - <strong>Orange</strong> launched <code>Orange IAs</code>, a model-aggregation service with a <code>10 euro</code>/month premium tier, in early December. Failed the inclusion bar: an announcement with no result. Also fails S3 test (b) - buyers can already pay a frontier lab directly.</li><li><strong>S2 vendor keynote: named non-tech customers</strong> - <strong>Salesforce</strong> Q3 FY27 call named <strong>Kawasaki</strong> (&quot;work that used to take 90 days now takes 20 to 30 minutes&quot;), <strong>SharkNinja</strong>, <strong>Nestle</strong>, <strong>RH</strong>, <strong>Newell Brands</strong>. Kawasaki fails S1&#x27;s revenue-producing-process test - the process is not identified and no revenue path is given. SharkNinja&#x27;s figures came via a CEO&#x27;s text message relayed by Benioff and are undefined.</li><li><strong>S2 aggregate: AI revenue disclosure counts</strong> - a research site&#x27;s dataset claiming only <code>8</code> of <code>45</code> S&amp;P 500 AI-revenue disclosers are non-tech. Rejected on provenance: anonymous publisher, Tier-D equivalent, as-of <code>5 Jul 2026</code>. The underlying observation is still worth stating independently - six of its eight non-tech names sell <em>into</em> the build-out.</li><li><strong>Counter-evidence: CEO surveys</strong> - <strong>PwC</strong>&#x27;s 2026 Global CEO Survey (<code>4,454</code> CEOs, <code>56%</code> reporting no financial benefit from AI). Rejected as consultant sentiment and eleven months stale; retained as context, not evidence.</li><li><strong>S1 retail: AI conversion at Q3 reporters</strong> - <strong>Dollar Tree</strong>, <strong>Five Below</strong>, <strong>Ulta</strong>, <strong>Hormel</strong>, <strong>Campbell&#x27;s</strong>, <strong>Donaldson</strong>. No AI revenue attribution on any call; Campbell&#x27;s only AI line is a media-budget allocation. <strong>Chewy</strong> reports <code>9 Dec</code>.</li><li><strong>S3 pharma: unscreenable target space</strong> - <strong>Insilico</strong>/<strong>Servier</strong> milestone payment undisclosed; <strong>Isomorphic</strong> partnerships are pre-clinical. No revenue number, and the subjects are AI-natives.</li><li><strong>S2 telecom-adjacent: AI build-out revenue</strong> - <strong>Vistra</strong>/<strong>Diamondback</strong> <code>$2.3bn</code> data-centre power project, <code>3 Dec</code>. Pre-existing SKUs sold to a new buyer. AI-as-customer, not AI ROI.</li></ul>
+<h4>Nearest dated catalysts</h4>
+<ul><li><code>9 Dec</code> - <strong>Chewy</strong> Q3 2026. Pet e-commerce with a personalisation story and no AI figure on record.</li><li><code>11 Dec</code> - <strong>Costco</strong> Q1 F&#x27;27 and <strong>Lululemon</strong> Q3. Both have agentic-commerce exposure and neither has quantified it.</li><li>Late <strong>Feb 2027</strong> - <strong>CIBC</strong> Q1 F&#x27;27: does <code>130,000</code> Cortex account openings get updated on a consistent basis, and does <code>AdvisorAssist</code> return with a measured number.</li><li><strong>Feb 2027</strong> - <strong>Deutsche Telekom</strong> FY2026 report: the <code>~250m euros</code> either appears as realised AI revenue or it does not.</li><li><strong>Jan 2027</strong> - <strong>Adobe</strong>&#x27;s full holiday recap: whether the <code>72%</code> conversion premium holds once AI traffic has scaled another year.</li><li><strong>Mar 2027</strong> - <strong>Kingfisher</strong> full-year RNS: the standing checkpoint for the retired <code>c.100m pounds</code> personalisation figure.</li><li><strong>Dec 2027</strong> - <strong>TD</strong> F&#x27;27 and <strong>RBC</strong> F&#x27;27 closes: the only two dated tests of whether an AI Value composite is ever decomposed.</li></ul></div>
+<article class="card" data-shape="S2"
+  data-counter="0"
+  data-scope="main"
+  data-ledger="revenue"
+  style="--accent: var(--shape-s2)">
+  <div class="card-top">
+    <span class="company">US retail e-commerce, Cyber Monday 2026 (Adobe Analytics)</span>
+    <span class="sector">Retail · US</span>
+    <span class="tag shape"><span class="swatch" style="background:var(--shape-s2);color:var(--shape-s2)"></span>S2 — Share</span>
+  </div>
+  <p class="claim">The largest quantified AI revenue effect retrieved this run, and it is a channel effect that no retailer paid for. Adobe&#x27;s Cyber Monday release (1 Dec 2026) states: &quot;AI traffic to U.S. retail sites (measured by consumers clicking on a link) increased by 91% YoY&quot;; &quot;On Cyber Monday, AI traffic converted 72% better (visits that result in purchases) than non-AI traffic&quot;, against `17%` better a year earlier; and &quot;This is having a notable impact on retailer&#x27;s bottom line, with AI traffic generating 103% more revenue per visit than non-AI traffic&quot; - up from `35%` on Cyber Monday 2025. Total Cyber Monday spend was `$15.6bn`, up `9.5%` YoY, with Cyber Week at `$48.6bn`, up `9.9%`. Adobe does not disclose AI traffic&#x27;s share of total revenue.</p>
+  <dl class="fields"><dt>Mechanism</dt><dd>Shoppers use an AI assistant or AI browser to research and compare, then click through to a retailer&#x27;s own site and buy. The arriving visitor is further down the funnel than a social, email or paid-search visitor, which is what the conversion and revenue-per-visit premia measure. Adobe is the measurement source here, not the subject; the subject is US retail in aggregate.</dd><dt>Why this shape</dt><dd>S2. Absent the AI assistant these buyers would have reached a retailer through search, email or social and bought something similar from somebody - the premium is a statement about visit quality, not about new demand - so the capability gate and counterfactual tests for S3 both fail and the effect is reallocation across channels and across retailers. Two limits worth stating plainly: Adobe measures referral clicks, not purchases completed inside an assistant, and the base is small enough that Adobe will not publish AI&#x27;s share of revenue, so a `103%` premium on an undisclosed denominator cannot be converted into dollars. Note also the attribution problem this creates for the log&#x27;s own question - the lift accrues to retailers who spent nothing on it, which is the opposite of AI ROI on deployment.</dd><dt>Status</dt><dd><strong>DISCLOSED</strong> — realized and reported</dd><dt>Source</dt><dd><strong>Tier B</strong> — Company-issued, unaudited — press release, exec interview<br><a href="https://news.adobe.com/news/2026/12/us-cyber-monday-hits-record" rel="noopener">Adobe news release, &#x27;Adobe: U.S. Cyber Monday Hits Record $15.6 Billion Online with AI Traffic to Retail Sites Up 91% YoY&#x27; (Adobe Analytics, US retail e-commerce), 2026-12-01</a></dd><dt>Falsifier</dt><dd>Adobe&#x27;s full holiday recap (January 2027) and the 2027 season showing the conversion and revenue-per-visit premia compressing as AI traffic scales - which is what a selection effect does when it moves past early adopters - or Adobe eventually publishing AI&#x27;s share of revenue at a level that makes the premium immaterial. Equally falsifying in the other direction: a named retailer putting a dollar figure on AI-referred revenue, which not one has yet done.</dd><dt>Confidence</dt><dd><strong>high</strong> — Every figure read verbatim in Adobe&#x27;s own release this run; the uncertainty is about interpretation and denominator, not about the numbers.</dd></dl>
+</article>
+<article class="card" data-shape="S2"
+  data-counter="0"
+  data-scope="main"
+  data-ledger="revenue"
+  style="--accent: var(--shape-s2)">
+  <div class="card-top">
+    <span class="company">Deutsche Telekom AG</span>
+    <span class="sector">Telecom · DE</span>
+    <span class="tag shape"><span class="swatch" style="background:var(--shape-s2);color:var(--shape-s2)"></span>S2 — Share</span>
+  </div>
+  <p class="claim">A euro-denominated AI revenue line from a non-tech incumbent, two months old and unlogged until now. Deutsche Telekom&#x27;s capital-markets release of 5 Oct 2026 states that the group expects &quot;approximately 250 million euros in AI-related revenue from businesses outside the U.S.&quot; in 2026 and intends to &quot;increase this figure to approximately 800 million euros by 2030&quot;. The same release is dominated by cost: gross savings of about `1.1bn euros` outside the US by 2027 against 2023, about `2.5bn euros` of indirect-cost savings by 2030, and `100-150m euros` of savings specifically from AI and automation between 2023 and 2027. CEO Tim Hoettges quantifies none of the revenue, saying AI &quot;opens up new business models&quot; and that &quot;What matters most is that technology delivers measurable value&quot;.</p>
+  <dl class="fields"><dt>Mechanism</dt><dd>AI services sold to European business customers - the B2B segment outside the US - alongside new AI services intended to contribute to consumer growth, for which no figure is given.</dd><dt>Why this shape</dt><dd>S2, and the reason it is not S3 is the second test: enterprise buyers of AI services would otherwise buy them from a hyperscaler or a systems integrator, so a competitor loses the sale and nothing new is created. The scope caveat has to be stated rather than buried - this is Deutsche Telekom monetising AI as a product it sells, not ROI on AI it deployed in its own operations, which is the weaker of the two things this log looks for and sits close to the shovel-sellers METHOD excludes as subjects. It is logged because the subject is a telecom, because `250m euros` against group revenue above `110bn euros` is a usefully small number honestly stated, and because it creates a dated falsifiable checkpoint where almost no incumbent has given one.</dd><dt>Status</dt><dd><strong>PROJECTED</strong> — forward target, not a result</dd><dt>Source</dt><dd><strong>Tier B</strong> — Company-issued, unaudited — press release, exec interview<br><a href="https://www.telekom.com/en/newsroom/latest-updates/media-information/2026/10/deutsche-telekom-boosts-growth-efficiency-and-quality-through-t" rel="noopener">Deutsche Telekom media information, &#x27;Deutsche Telekom boosts growth, efficiency and quality through the use of AI&#x27;, 2026-10-05</a></dd><dt>Falsifier</dt><dd>Deutsche Telekom&#x27;s FY2026 report (February 2027) does not state the realised AI-related revenue figure, states it materially below `250m euros`, or redefines what counts as AI-related. The `800m euros` by 2030 is the longer checkpoint; a restatement of the base or the perimeter in between is the same failure in slower motion.</dd><dt>Confidence</dt><dd><strong>medium</strong> — Figures read verbatim in Deutsche Telekom&#x27;s own release this run, but the claim is a forward expectation, the perimeter (&quot;businesses outside the U.S.&quot;) is company-defined, and the release is two months old with no update since.</dd></dl>
+</article>
+<article class="card" data-shape="S1"
+  data-counter="0"
+  data-scope="main"
+  data-ledger="revenue"
+  style="--accent: var(--shape-s1)">
+  <div class="card-top">
+    <span class="company">The Kroger Co.</span>
+    <span class="sector">Grocery · US</span>
+    <span class="tag shape"><span class="swatch" style="background:var(--shape-s1);color:var(--shape-s1)"></span>S1 — Velocity</span>
+  </div>
+  <p class="claim">The fourth US retailer in seven weeks to publish an AI shopping-assistant engagement metric and withhold the magnitude. On the Q3 2026 call (3 Dec 2026) CEO Greg Foran said &quot;More than 2 million customers have used our Kroger AI Shopping Assistant&quot; and CFO David Kennerley added &quot;we&#x27;ve got a pretty good AI Shopping Assistant out there today&quot; and &quot;when we see them using it, it drives bigger baskets&quot;, plus &quot;we launched a new AI meal planning assistant&quot;. No basket differential, no penetration rate, no dollar figure. Identical sales excluding fuel grew `0.1%`, adjusted eCommerce `16%` and Retail Media `27%`; the CFO attributed the raised full-year EPS guidance mainly to lower LIFO expectations, and Foran framed AI on the cost side as &quot;using technology, AI and automation to strengthen capabilities and reduce structural cost&quot;.</p>
+  <dl class="fields"><dt>Mechanism</dt><dd>A customer-facing AI shopping assistant in Kroger&#x27;s app and site handling product discovery and list building, now joined by an AI meal-planning assistant; the stated revenue path is larger baskets among users. Separately, computer-vision robots in more than `1,000` stores, digital shelf labels in more than `1,100`, and RFID across bakery in `1,700` stores - all framed as price and promotion accuracy and structural cost, not as basket growth.</dd><dt>Why this shape</dt><dd>S1: the only disclosed number is a user count, an input metric. Revenue conversion was CONSPICUOUSLY ABSENT, and in the weakest form yet seen in this log - Walmart gave a `40%` basket differential twice, Lowe&#x27;s, Target and Loblaw each gave a conversion multiple, and Kroger gives a directional verb (&quot;drives bigger baskets&quot;) with no quantity at all. The `2 million` is also cumulative ever-used, not active, so it does not support a penetration calculation against roughly `60m` households. Note the asymmetry on the same call: AI&#x27;s cost role is stated as a strategy, AI&#x27;s revenue role as an anecdote.</dd><dt>Status</dt><dd><strong>DISCLOSED</strong> — realized and reported</dd><dt>Source</dt><dd><strong>Tier A</strong> — Primary and accountable — filing, transcript, formal guidance<br><a href="https://www.aol.com/articles/kroger-kr-q3-2026-earnings-184323000.html" rel="noopener">Kroger Q3 2026 earnings call transcript (Motley Fool rendering), 2026-12-03</a></dd><dt>Falsifier</dt><dd>Kroger never attaches a quantity to the basket claim - no basket differential, no penetration rate, no attributed sales dollars - through FY2027, or the AI Shopping Assistant stops being mentioned while the AI meal planner takes its place as the new engagement headline. Sharper: identical sales ex-fuel staying near zero for two more quarters while the assistant user count keeps being published is the signature of an engagement metric with no top-line consequence.</dd><dt>Confidence</dt><dd><strong>high</strong> — Quotes and speakers read in a transcript rendering retrieved this run; the absence of a figure is a property of the transcript.</dd></dl>
+</article>
+<article class="card" data-shape="S1"
+  data-counter="0"
+  data-scope="main"
+  data-ledger="revenue"
+  style="--accent: var(--shape-s1)">
+  <div class="card-top">
+    <span class="company">Canadian Imperial Bank of Commerce (CIBC)</span>
+    <span class="sector">Banks · CA</span>
+    <span class="tag shape"><span class="swatch" style="background:var(--shape-s1);color:var(--shape-s1)"></span>S1 — Velocity</span>
+  </div>
+  <p class="claim">The first client-acquisition count any bank has put in this log against an AI personalisation engine. On the Q4 2026 call (3 Dec 2026) CEO Harry Culham said: &quot;Cortex, our AI-powered personalization and engagement engine has enabled more than 21 million client interactions and driven 130,000 account openings to date.&quot; He also named a second tool - &quot;Smart prospecting, our AI-powered client acquisition tool helps our relationship managers improve pipeline efficiency through mapping scoring and deeper intelligence&quot; - with no figure. Wealth management revenue rose `11%` on `12%` asset growth and segment net income `25%`, none of it attributed to AI. CIBC gave no numeric guidance.</p>
+  <dl class="fields"><dt>Mechanism</dt><dd>Cortex scores and targets existing and prospective clients and pushes personalised offers and prompts across CIBC&#x27;s digital channels, with account openings as the measured output; Smart prospecting applies the same scoring to relationship managers&#x27; pipelines in business banking.</dd><dt>Why this shape</dt><dd>S1, not S2, and the distinction is the whole point: `130,000` account openings is an output count, not revenue, and a newly opened account carries no disclosed balance, fee or margin. Revenue conversion was CONSPICUOUSLY ABSENT - no revenue per account, no net new assets, no deposit balances, and wealth revenue growth of `11%` was explained by asset growth and fee-based revenue with AI nowhere in the attribution. The figure is also cumulative &quot;to date&quot; with no stated period, so it cannot be annualised, and there is no counterfactual: CIBC does not say how many of the `130,000` would have opened an account anyway.</dd><dt>Status</dt><dd><strong>DISCLOSED</strong> — realized and reported</dd><dt>Source</dt><dd><strong>Tier A</strong> — Primary and accountable — filing, transcript, formal guidance<br><a href="https://www.fool.com/earnings/call-transcripts/2026/12/03/cibc-cm-q4-2026-earnings-call-transcript/" rel="noopener">CIBC Q4 2026 earnings call transcript (Motley Fool rendering), 2026-12-03</a></dd><dt>Falsifier</dt><dd>CIBC never converts the `130,000` into money - no revenue per acquired client, no balance or net-new-asset figure tied to Cortex - through FY2027, or the metric rotates to a different cumulative headline next quarter, which is the tell this log has now seen at CarGurus and Ryan Specialty. Dated check: the Q1 F&#x27;27 call (late Feb 2027) either updates the `130,000` on a consistent basis or it does not.</dd><dt>Confidence</dt><dd><strong>medium</strong> — Verbatim quote read in a transcript rendering retrieved this run, but the metric is cumulative and undated, and the transcript carries the publisher&#x27;s standard accuracy disclaimer.</dd></dl>
+</article>
+<article class="card counter" data-shape="S1"
+  data-counter="1"
+  data-scope="main"
+  data-ledger="revenue"
+  style="--accent: var(--shape-s1)">
+  <div class="card-top">
+    <span class="company">Canadian Imperial Bank of Commerce (CIBC) - AdvisorAssist</span>
+    <span class="sector">Banks · CA</span>
+    <span class="tag shape"><span class="swatch" style="background:var(--shape-s1);color:var(--shape-s1)"></span>S1 — Velocity</span><span class="tag counter">⚠ Counter-evidence</span>
+  </div>
+  <p class="claim">Direct test of the falsifiers written into this log&#x27;s 2026-08-29 and 2026-09-16 CIBC entries, and the answer is total silence. Both falsifiers named CIBC&#x27;s Q4 2026 disclosure as the checkpoint for whether AdvisorAssist - launched 31 Jul 2026, sold on &quot;reduces administrative time for advisers by up to 50%&quot; and a CFO claim that an adviser doing four client meetings a day &quot;should be able to&quot; do five - would ever show up as meetings per adviser, revenue per adviser or net new assets. On the Q4 2026 call (3 Dec 2026) the word AdvisorAssist does not appear at all, in prepared remarks or Q&amp;A, and no adviser-productivity metric of any kind was given. Wealth management revenue grew `11%`, attributed to `12%` asset growth and higher fee-based revenues.</p>
+  <dl class="fields"><dt>Mechanism</dt><dd>AdvisorAssist automates meeting preparation, meeting notes and follow-up documentation for CIBC advisers, the claimed revenue path being freed adviser hours redeployed into more client meetings and therefore more assets gathered.</dd><dt>Why this shape</dt><dd>S1 counter-evidence, tagged to the shape it contradicts. The `50%` admin-time saving and the four-to-five meetings framing were both capacity claims with the revenue conversion explicitly deferred; at the first scheduled checkpoint CIBC published neither the conversion nor the capacity metric, and retired the product name. METHOD&#x27;s follow-up discipline is explicit that a previously logged claim disappearing from later disclosure is itself a finding, and this is the cleanest instance in the log: two separately dated management claims, one named checkpoint, zero mentions. Note what did survive on the same call - Cortex, with a hard client-acquisition count - which suggests selection rather than a general reticence about AI metrics.</dd><dt>Status</dt><dd><strong>DISCLOSED</strong> — realized and reported</dd><dt>Source</dt><dd><strong>Tier A</strong> — Primary and accountable — filing, transcript, formal guidance<br><a href="https://www.fool.com/earnings/call-transcripts/2026/12/03/cibc-cm-q4-2026-earnings-call-transcript/" rel="noopener">CIBC Q4 2026 earnings call transcript (Motley Fool rendering), read against the Q3 2026 call of 27 Aug 2026 and CFO Robert Sedran&#x27;s remarks at the Barclays Global Financial Services Conference of 15 Sep 2026, 2026-12-03</a></dd><dt>Falsifier</dt><dd>This entry is falsified if AdvisorAssist reappears in CIBC&#x27;s F&#x27;27 disclosure with a measured throughput or revenue figure - meetings per adviser actually observed, revenue per adviser, or net new assets attributed - rather than the launch statistics. The Q1 F&#x27;27 call in late February 2027 is the next opportunity.</dd><dt>Confidence</dt><dd><strong>high</strong> — An absence verified by keyword search across a full transcript retrieved this run, against two prior claims already logged here with their dates and quotes.</dd></dl>
+</article>
+<div class="appendix-rule" data-ledger="cost">Cost ledger — AI-attributed <em>cost</em> savings and productivity gains, on a 2×2 of sector (tech / non-tech) × function (software engineering / everything else). Tech subjects are in scope here, unlike the revenue log. <strong>A separate ledger: never counted in the S1–S3 revenue totals</strong>, because cost evidence is far more abundant than revenue evidence and pooling the two would bury the question this log exists to answer.</div>
+<article class="card counter" data-shape="C4"
+  data-counter="1"
+  data-scope="main"
+  data-ledger="cost"
+  style="--accent: var(--shape-c4)">
+  <div class="card-top">
+    <span class="company">The Toronto-Dominion Bank (TD Bank Group)</span>
+    <span class="sector">Banks · CA</span>
+    <span class="tag shape"><span class="swatch" style="background:var(--shape-c4);color:var(--shape-c4)"></span>C4 — Non-tech · non-engineering</span><span class="tag counter">⚠ Counter-evidence</span>
+  </div>
+  <p class="claim">Direct test of the falsifier written into this log&#x27;s 2026-08-29 TD entry, and it fired on the exact point the falsifier named. TD&#x27;s own Q4 F&#x27;26 results presentation (3 Dec 2026) states: &quot;$334MM Delivered in AI Value in F&#x27;26, exceeding target of ~$200MM&quot; - a `67%` overshoot of the `$200MM` target logged here in August - and raises the medium-term F&#x27;29 AI Value target to &quot;$1.5B+&quot;, captioned &quot;Previously $1B&quot;. The C$500m-revenue / C$500m-cost split that TD gave for that C$1bn in August is gone from the slide. AI Value remains an undifferentiated composite: footnote 1 defines it as &quot;benefits from revenue growth, expense reduction, and cost avoidance attributable to AI adoption by the Bank... measured as the incremental lift relative to the pre-implementation business baseline&quot;. Separately and for the first time, TD sizes AI&#x27;s cost contribution on its own: a `~$4B` cumulative structural cost reduction target by F&#x27;29 (previously `$2-$2.5B`) with a named &quot;AI &amp; Automation&quot; bucket of &quot;$800MM+&quot;. TD&#x27;s Q4 earnings news release contains no AI figure and no AI target at all; both live only in the deck and on the call.</p>
+  <dl class="fields"><dt>Mechanism</dt><dd>The slide names four drivers of the `$334MM`: &quot;Personalized marketing&quot;, &quot;Mortgage offer optimization&quot;, &quot;Cards preapprovals&quot; and &quot;Insurance pricing&quot;. Three of the four are unambiguously revenue mechanisms and the fourth is a pricing mechanism - not a cost line among them. The same slide repeats the process number logged here on 2026-09-23: &quot;~15 hrs. to ~3 mins. Reduction in RESL pre-adjudication time leveraging Agentic AI&quot;, plus AI-enabled telephony launched in TD Insurance contact centres.</dd><dt>Why this shape</dt><dd>C4 (non-tech, non-engineering) under METHOD&#x27;s one-ledger rule: the number is a composite &quot;value&quot; construct - standing cost trap 3 - so it is logged once, where the number sits, and not in the revenue totals. The honest reading is that an S2 entry is available here and TD will not let anyone write it: the four named drivers are revenue mechanisms, TD&#x27;s own footnote 7 refers to &quot;medium-term targets for incremental revenue and cost savings driven by AI&quot;, and yet no dollar of the `$334MM` is assigned to either half. The falsifier asked exactly this and the answer is no: the FY2026 figure is undifferentiated and the C$500m/C$500m framing of the medium-term target has been replaced by a single larger composite. Note the structure that results: a `$1.5B+` AI Value target that includes revenue, sitting beside an `$800MM+` AI &amp; Automation cost bucket inside a separate `~$4B` cost programme, with no stated relationship between them.</dd><dt>Status</dt><dd><strong>DISCLOSED</strong> — realized and reported</dd><dt>Source</dt><dd><strong>Tier A</strong> — Primary and accountable — filing, transcript, formal guidance<br><a href="https://www.td.com/content/dam/tdcom/canada/about-td/pdf/quarterly-results/2026/q4/2026-q4-results-presentation-en.pdf" rel="noopener">TD Bank Group Q4 2026 Quarterly Results Presentation (slides 5, 8, 9, 10 and endnotes 1 and 7), corroborated against the Q4 2026 earnings news release filed as SEC Form 6-K Exhibit 99.2, 2026-12-03</a></dd><dt>Falsifier</dt><dd>TD&#x27;s F&#x27;27 disclosure splits the AI Value figure into revenue and cost, or it does not. If the F&#x27;29 `$1.5B+` is still reported as one composite number at the F&#x27;27 and F&#x27;28 closes, the construct is a scoreboard and the revenue half should be treated as unevidenced. Sharper and dated: if the `$800MM+` AI &amp; Automation cost bucket keeps rising while AI Value is never decomposed, the revenue mechanisms on slide 5 are presentation, and Canadian Personal Bank revenue growth should be checked against peers for the four quarters to Oct 2027.</dd><dt>Confidence</dt><dd><strong>high</strong> — Read verbatim off TD&#x27;s own slides and endnotes, extracted from the PDF on td.com this run; the absence of the split is a property of the document, not an inference.</dd></dl>
+</article>
+<article class="card" data-shape="C4"
+  data-counter="0"
+  data-scope="main"
+  data-ledger="cost"
+  style="--accent: var(--shape-c4)">
+  <div class="card-top">
+    <span class="company">Royal Bank of Canada</span>
+    <span class="sector">Banks · CA</span>
+    <span class="tag shape"><span class="swatch" style="background:var(--shape-c4);color:var(--shape-c4)"></span>C4 — Non-tech · non-engineering</span>
+  </div>
+  <p class="claim">Mid-flight reading on this log&#x27;s 2026-08-28 RBC entry, and the composite held. On the Q4 2026 call (3 Dec 2026) CEO Dave McKay said RBC&#x27;s Horizon 1 AI initiatives are &quot;leading to $330 million of enterprise value generated this year alone&quot; and that &quot;We remain on track to achieve our target of $700 million-$1 billion of enterprise value from AI&quot; by the end of fiscal 2027. No part of the `$330m` was assigned to revenue versus cost, although RBC&#x27;s own published definition of enterprise value includes revenue. The two other AI figures McKay gave are adoption metrics: &quot;We&#x27;re enhancing AI-enabled developer productivity and have already liberated over 1 million hours&quot;, and `87 million` lines of code generated using AI.</p>
+  <dl class="fields"><dt>Mechanism</dt><dd>RBC Lumina, described on the call as &quot;our internal enterprise data and AI platform&quot; running on one of the largest clusters of self-owned GPUs in Canada, plus AI-enabled developer tooling and the rewiring of end-to-end processes such as know-your-client and onboarding. Client-facing items named without figures: AI-enabled tools for RBC Direct Investing, AI-supported treasury and balance-sheet products.</dd><dt>Why this shape</dt><dd>C4 for the same reason as TD: the disclosed number is a composite &quot;enterprise value&quot; figure, standing cost trap 3, logged once where the number sits. The `1 million hours` and `87 million lines of code` are standing cost trap 1 - adoption dressed as saving - and McKay attached no expense line to either. Worth recording that RBC is now two-thirds of the way through a target period with `$330m` realised against a `$700m-$1bn` end-FY2027 ambition, which requires the run-rate to roughly double or triple in one year; management says &quot;on track&quot; without showing the bridge.</dd><dt>Status</dt><dd><strong>DISCLOSED</strong> — realized and reported</dd><dt>Source</dt><dd><strong>Tier A</strong> — Primary and accountable — filing, transcript, formal guidance<br><a href="https://www.investing.com/news/transcripts/earnings-call-transcript-royal-bank-of-canada-posts-q4-2026-profit-growth-slips-on-revenue-93CH-5064867" rel="noopener">RBC Q4 2026 earnings call transcript (Investing.com rendering), 2026-12-03</a></dd><dt>Falsifier</dt><dd>Unchanged from 2026-08-28 and now dated: RBC&#x27;s FY2027 close (Dec 2027) reports a realised run-rate materially below `$700m`, drops the metric, or widens the definition of enterprise value. Added here: if the `$330m` is never decomposed into revenue and cost, and the cumulative figure at FY2027 is reached only by broadening what counts, treat the whole construct as unaudited scorekeeping.</dd><dt>Confidence</dt><dd><strong>medium</strong> — Quotes read in a transcript rendering retrieved this run, but the rendering prints `$330 million` with no currency marker; RBC reports in Canadian dollars, so CAD is the near-certain reading and is flagged rather than asserted.</dd></dl>
+</article>
+<article class="card counter" data-shape="C4"
+  data-counter="1"
+  data-scope="main"
+  data-ledger="cost"
+  style="--accent: var(--shape-c4)">
+  <div class="card-top">
+    <span class="company">BMO Financial Group</span>
+    <span class="sector">Banks · CA</span>
+    <span class="tag shape"><span class="swatch" style="background:var(--shape-c4);color:var(--shape-c4)"></span>C4 — Non-tech · non-engineering</span><span class="tag counter">⚠ Counter-evidence</span>
+  </div>
+  <p class="claim">Direct test of both falsifiers written into this log&#x27;s two 2026-08-31 BMO entries, and both fired by omission. On the Q4 2026 call (2 Dec 2026) CEO Darryl White said BMO is &quot;driving value from AI in three areas: personalizing client experiences, augmenting our teams... and automating our businesses&quot;, that &quot;We&#x27;re seeing tangible value from our investments and have already delivered over 10% of our fiscal 2030 target&quot;, and that &quot;I&#x27;m highly confident in achieving the $1 billion that we identified at Investor Day&quot;. The single quantified AI outcome on the call is a cost metric: &quot;Agentic AI credit card servicing is reducing average call handle time by 25%&quot;. Neither `SmartDecision` - the 10-second life-underwriting platform logged here in August - nor `Lumi` appears anywhere on the call, and no premium, policy-count or revenue figure was attached to any AI product.</p>
+  <dl class="fields"><dt>Mechanism</dt><dd>Agentic AI handling credit-card servicing calls, cutting average handle time by `25%`; plus the three stated value areas - client personalisation, workforce augmentation and business automation - against a `$1bn` fiscal-2030 target set at Investor Day.</dd><dt>Why this shape</dt><dd>C4: the only number with a mechanism behind it is call handle time, a contact-centre cost metric in a non-tech, non-engineering function. Counter-evidence to the revenue-side reading of the 2026-08-31 BMO Insurance S1 entry, whose falsifier was &quot;BMO never puts a volume or premium number next to SmartDecision... or the `10 seconds` line reappears on later calls with no successor metric&quot; - at the FY2026 close the product is not mentioned at all, which is the stronger version of that failure. The Lumi falsifier fired the same way: the `17%` new-hire productivity figure was never converted into an expense line and the mortgage-renewal client-facing extension was not reported on. Caveat recorded: the transcript rendering does not explicitly bind the `$1 billion` to AI, though the surrounding remarks are an AI discussion, and no currency is printed.</dd><dt>Status</dt><dd><strong>DISCLOSED</strong> — realized and reported</dd><dt>Source</dt><dd><strong>Tier A</strong> — Primary and accountable — filing, transcript, formal guidance<br><a href="https://www.investing.com/news/transcripts/earnings-call-transcript-bmo-posts-strong-q4-2026-profit-misses-on-revenue-93CH-5061836" rel="noopener">BMO Q4 2026 earnings call transcript (Investing.com rendering), 2026-12-02</a></dd><dt>Falsifier</dt><dd>If BMO&#x27;s F&#x27;27 reporting still describes the `$1bn` fiscal-2030 ambition without ever stating its revenue component, and SmartDecision stays absent, the August launch metrics were marketing. Specifically: BMO Insurance segment revenue failing to separate from the Canadian life market over the four quarters to Oct 2027, with no policy or premium number ever published for SmartDecision.</dd><dt>Confidence</dt><dd><strong>medium</strong> — Quotes read in a transcript rendering retrieved this run; the `$1bn` target&#x27;s AI attribution and its currency are both inferred from context and flagged as such.</dd></dl>
+</article>
+
+<footer>
+  <p>Built from <code>data/log.json</code> by <code>build.py</code>. Method and inclusion bar:
+  <a href="../METHOD.md">METHOD.md</a>. Every figure traces to a dated source; nothing is
+  reconstructed from memory.</p>
+</footer>
+</div>
+<script>
+(function () {
+  var root = document.documentElement;
+  var tbtn = document.getElementById('themebtn');
+  if (tbtn) tbtn.addEventListener('click', function () {
+    var dark = getComputedStyle(root).getPropertyValue('color-scheme').trim() === 'dark';
+    root.setAttribute('data-theme', dark ? 'light' : 'dark');
+  });
+
+  var vbtn = document.getElementById('viewbtn');
+  var tv = document.getElementById('tableview');
+  var cardsWrap = document.getElementById('cards');
+  if (vbtn && tv && cardsWrap) vbtn.addEventListener('click', function () {
+    var showTable = tv.hasAttribute('hidden');
+    if (showTable) { tv.removeAttribute('hidden'); cardsWrap.setAttribute('hidden', ''); vbtn.textContent = 'Card view'; }
+    else { tv.setAttribute('hidden', ''); cardsWrap.removeAttribute('hidden'); vbtn.textContent = 'Table view'; }
+  });
+
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip[data-filter]'));
+  function apply(f) {
+    chips.forEach(function (c) { c.setAttribute('aria-pressed', String(c.dataset.filter === f)); });
+    document.querySelectorAll('article.card').forEach(function (el) {
+      var ok = f === 'all'
+        || (f === 'counter' && el.dataset.counter === '1')
+        || el.dataset.shape === f;
+      el.style.display = ok ? '' : 'none';
+    });
+    document.querySelectorAll('.appendix-rule').forEach(function (r) {
+      var sel = 'article.card[data-ledger="' + r.dataset.ledger + '"]';
+      var any = false;
+      var n = r.nextElementSibling;
+      while (n && n.matches(sel)) {
+        if (n.style.display !== 'none') { any = true; break; }
+        n = n.nextElementSibling;
+      }
+      r.style.display = any ? '' : 'none';
+    });
+    document.querySelectorAll('.daygroup').forEach(function (g) {
+      var any = Array.prototype.slice.call(g.querySelectorAll('article.card'))
+        .some(function (el) { return el.style.display !== 'none'; });
+      g.style.display = (f === 'all' || any) ? '' : 'none';
+    });
+  }
+  chips.forEach(function (c) { c.addEventListener('click', function () { apply(c.dataset.filter); }); });
+})();
+</script>
+</body>
+</html>
