@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026-12-11 — AI ROI Evidence</title>
+<meta name="description" content="A running log of verified evidence that non-software corporations are getting top-line revenue impact from AI.">
+<style>
+:root {
+  color-scheme: light;
+  --surface-1: #fcfcfb;
+  --surface-2: #f4f3f0;
+  --border: #dedcd6;
+  --border-strong: #c3c1b9;
+  --text-primary: #0b0b0b;
+  --text-secondary: #52514e;
+  --text-muted: #78766f;
+  --good: #0ca30c;
+  --critical: #d03b3b;
+  --shape-s3: #2a78d6;
+  --shape-s3-candidate: #2a78d6;
+  --shape-s2: #eb6834;
+  --shape-s1: #1baf7a;
+  --shape-c1: #5c6672;
+  --shape-c2: #5c6672;
+  --shape-c3: #5c6672;
+  --shape-c4: #5c6672;
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) {
+    color-scheme: dark;
+    --surface-1: #1a1a19;
+    --surface-2: #232322;
+    --border: #383835;
+    --border-strong: #4d4c48;
+    --text-primary: #ffffff;
+    --text-secondary: #c3c2b7;
+    --text-muted: #99978d;
+    --shape-s3: #3987e5;
+    --shape-s3-candidate: #3987e5;
+    --shape-s2: #d95926;
+    --shape-s1: #199e70;
+    --shape-c1: #8b95a3;
+    --shape-c2: #8b95a3;
+    --shape-c3: #8b95a3;
+    --shape-c4: #8b95a3;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --surface-1: #1a1a19;
+  --surface-2: #232322;
+  --border: #383835;
+  --border-strong: #4d4c48;
+  --text-primary: #ffffff;
+  --text-secondary: #c3c2b7;
+  --text-muted: #99978d;
+    --shape-s3: #3987e5;
+    --shape-s3-candidate: #3987e5;
+    --shape-s2: #d95926;
+    --shape-s1: #199e70;
+    --shape-c1: #8b95a3;
+    --shape-c2: #8b95a3;
+    --shape-c3: #8b95a3;
+    --shape-c4: #8b95a3;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--surface-1);
+  color: var(--text-primary);
+  font: 16px/1.6 ui-sans-serif, -apple-system, "Segoe UI", Inter, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+.wrap { max-width: 1080px; margin: 0 auto; padding: 40px 24px 96px; }
+a { color: inherit; }
+
+header.masthead { border-bottom: 1px solid var(--border); padding-bottom: 28px; margin-bottom: 32px; }
+.eyebrow { font-size: 12px; letter-spacing: .09em; text-transform: uppercase; color: var(--text-muted); font-weight: 600; }
+h1 { font-size: clamp(26px, 4vw, 38px); line-height: 1.15; margin: 10px 0 12px; letter-spacing: -.02em; }
+.standfirst { color: var(--text-secondary); max-width: 68ch; margin: 0 0 18px; }
+.meta-row { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 13px; color: var(--text-muted); align-items: center; }
+.btn {
+  font: inherit; font-size: 13px; padding: 5px 12px; border-radius: 999px;
+  border: 1px solid var(--border-strong); background: var(--surface-1);
+  color: var(--text-secondary); cursor: pointer;
+}
+.btn:hover { border-color: var(--text-muted); color: var(--text-primary); }
+
+/* ---- stat tiles: a hero number needs no plot, so no hover layer here ---- */
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 0 0 14px; }
+.tile { background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; }
+.tile .k { font-size: 11px; letter-spacing: .07em; text-transform: uppercase; color: var(--text-muted); font-weight: 600; display: flex; align-items: center; gap: 7px; }
+.tile .v { font-size: 30px; font-weight: 650; letter-spacing: -.02em; margin-top: 6px; font-variant-numeric: tabular-nums; }
+.tile .s { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+.swatch { width: 9px; height: 9px; border-radius: 2px; flex: none; }
+.swatch.hollow { background: transparent !important; border: 2px dashed currentColor; width: 10px; height: 10px; }
+
+.filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 24px 0 8px; align-items: center; }
+.filters .lab { font-size: 12px; text-transform: uppercase; letter-spacing: .07em; color: var(--text-muted); font-weight: 600; margin-right: 4px; }
+.chip {
+  font: inherit; font-size: 13px; padding: 5px 13px; border-radius: 999px; cursor: pointer;
+  border: 1px solid var(--border-strong); background: var(--surface-1); color: var(--text-secondary);
+  display: inline-flex; align-items: center; gap: 7px;
+}
+.chip[aria-pressed="true"] { background: var(--text-primary); color: var(--surface-1); border-color: var(--text-primary); }
+.chip[aria-pressed="true"] .swatch.hollow { border-color: var(--surface-1); }
+
+.daygroup { margin-top: 34px; }
+.dayhead { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; border-bottom: 1px solid var(--border); padding-bottom: 7px; margin-bottom: 16px; }
+.dayhead h2 { font-size: 15px; margin: 0; letter-spacing: .02em; font-variant-numeric: tabular-nums; }
+.dayhead .perma { font-size: 12px; color: var(--text-muted); text-decoration: none; }
+.dayhead .perma:hover { color: var(--text-primary); text-decoration: underline; }
+
+.card {
+  background: var(--surface-2); border: 1px solid var(--border);
+  border-left: 3px solid var(--accent); border-radius: 10px;
+  padding: 16px 18px; margin-bottom: 12px;
+}
+.card.candidate { border-left-style: dashed; }
+.card.counter { border-left-color: var(--critical); }
+.card-top { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 8px; }
+.company { font-weight: 650; font-size: 17px; letter-spacing: -.01em; }
+.sector { font-size: 13px; color: var(--text-muted); }
+.tag {
+  font-size: 11px; font-weight: 650; letter-spacing: .05em; text-transform: uppercase;
+  padding: 3px 8px; border-radius: 5px; border: 1px solid var(--border-strong);
+  color: var(--text-secondary); background: var(--surface-1); display: inline-flex; align-items: center; gap: 6px;
+}
+.tag.shape { border-color: var(--accent); }
+.tag.counter { border-color: var(--critical); color: var(--critical); }
+.claim { font-size: 16px; margin: 0 0 12px; }
+dl.fields { display: grid; grid-template-columns: 132px 1fr; gap: 5px 16px; margin: 0; font-size: 14px; }
+dl.fields dt { color: var(--text-muted); font-size: 12px; text-transform: uppercase; letter-spacing: .05em; font-weight: 600; padding-top: 3px; }
+dl.fields dd { margin: 0; color: var(--text-secondary); }
+dl.fields dd strong { color: var(--text-primary); font-weight: 600; }
+@media (max-width: 620px) { dl.fields { grid-template-columns: 1fr; gap: 1px 0; } dl.fields dt { padding-top: 9px; } }
+
+.assessment { background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 16px 20px 18px; margin-bottom: 12px; }
+.assessment h3 { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--text-muted); margin: 0 0 10px; }
+.assessment p { margin: 0 0 11px; color: var(--text-secondary); font-size: 15px; line-height: 1.62; }
+.assessment > *:last-child { margin-bottom: 0; }
+.assessment h4 {
+  font-size: 11.5px; text-transform: uppercase; letter-spacing: .07em; font-weight: 700;
+  color: var(--text-muted); margin: 20px 0 8px; padding-top: 13px;
+  border-top: 1px solid var(--border);
+}
+.assessment h4:first-of-type { margin-top: 14px; }
+.assessment ul { margin: 0 0 11px; padding-left: 0; list-style: none; }
+.assessment li {
+  position: relative; margin: 0 0 8px; padding-left: 17px;
+  color: var(--text-secondary); font-size: 15px; line-height: 1.58;
+}
+.assessment li:last-child { margin-bottom: 0; }
+.assessment li::before {
+  content: ""; position: absolute; left: 3px; top: .62em;
+  width: 5px; height: 5px; border-radius: 50%; background: var(--text-muted); opacity: .55;
+}
+.assessment strong { color: var(--text-primary); font-weight: 650; }
+.assessment code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .89em;
+  background: var(--surface-1); border: 1px solid var(--border);
+  border-radius: 4px; padding: 1px 5px; color: var(--text-primary);
+  font-variant-numeric: tabular-nums; white-space: nowrap;
+}
+.assessment .callout {
+  border-left: 3px solid var(--text-muted);
+  background: var(--surface-1); border-radius: 0 7px 7px 0;
+  padding: 11px 15px; margin: 0 0 13px;
+  color: var(--text-primary); font-size: 15.5px; line-height: 1.55;
+}
+.empty-note { color: var(--text-muted); font-style: italic; font-size: 15px; }
+.appendix-rule { margin: 26px 0 14px; padding: 9px 14px; border: 1px dashed var(--border-strong); border-radius: 8px; font-size: 13px; color: var(--text-muted); }
+.appendix-rule[data-ledger="cost"] { border-color: var(--shape-c4); border-left-width: 3px; border-left-style: solid; }
+.costmatrix { margin: 0 0 16px; }
+.costmatrix table { border-collapse: collapse; font-size: 13px; }
+.costmatrix caption { caption-side: top; text-align: left; color: var(--text-muted); font-size: 12px; padding-bottom: 7px; }
+.costmatrix th, .costmatrix td { border: 1px solid var(--border); padding: 8px 14px; text-align: left; }
+.costmatrix thead th { font-size: 11px; letter-spacing: .07em; text-transform: uppercase; color: var(--text-muted); }
+.costmatrix tbody th { font-weight: 550; color: var(--text-secondary); background: var(--surface-2); }
+.costmatrix .mv { font-size: 20px; font-weight: 650; font-variant-numeric: tabular-nums; }
+.costmatrix .mk { font-size: 11px; color: var(--shape-c4); font-weight: 650; letter-spacing: .04em; }
+
+table.tv { border-collapse: collapse; width: 100%; font-size: 13.5px; margin-top: 10px; }
+table.tv th, table.tv td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+table.tv th { color: var(--text-muted); font-size: 11px; text-transform: uppercase; letter-spacing: .06em; }
+#tableview[hidden] { display: none; }
+
+footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--border); font-size: 13px; color: var(--text-muted); }
+footer a { color: var(--text-secondary); }
+.dayindex { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.dayindex a { font-size: 12px; font-variant-numeric: tabular-nums; padding: 3px 9px; border: 1px solid var(--border); border-radius: 6px; text-decoration: none; color: var(--text-secondary); }
+.dayindex a:hover { border-color: var(--text-muted); color: var(--text-primary); }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="masthead">
+  <div class="eyebrow"><a href="../index.html">← All days</a></div>
+  <h1>2026-12-11</h1>
+  <p class="standfirst">4
+  revenue finding(s) in the main log, 1 in the cost ledger.</p>
+</header>
+<div class="assessment"><h3>Assessment</h3><div class="callout">Five findings, no S3 - but one S3-CANDIDATE that matters more than the four around it: the first causal study this log has seen that tests market expansion against reallocation directly, and finds expansion. It is a Chinese e-commerce panel, not a corporate disclosure, and it cannot rule out substitution from off-platform demand.</div>
+<p>Two falsifiers written into this log fired in the same week, both at retailers, both the same way: the conversion claim survives, the number never arrives.</p>
+<h4>Sources read</h4>
+<ul><li><strong>Costco</strong> Q1 FY2027 call (<code>10 Dec</code>) - CFO Gary Millerchip: &quot;AI originated site traffic again grew triple digits this quarter and converted at a higher rate.&quot; Third consecutive quarter, still no dollars, no share of digitally enabled sales, no member count. Digitally enabled sales <code>+19.6%</code>, which bounds how large a doubling channel can be.</li><li><strong>Ulta Beauty</strong> Q3 FY2026 call (<code>3 Dec</code>) - the <code>3x</code> conversion figure Google Cloud attributed to Ulta AI in October was not repeated or quantified by Ulta&#x27;s own management. CEO Kecia Steelman: &quot;these efforts are increasing conversion&quot;, no figure; new ChatGPT plug-in channel, no figure. E-commerce did grow low double digits against a <code>5.8%</code> comp.</li><li><strong>NBER WP 36003</strong> (<code>16 Nov</code>, unlogged until now) - merchants under <code>RMB 5m</code> of sales on a Chinese platform, monthly sales <code>+51.6%</code> on <code>+47.0%</code> orders after a platform-supplied generative-AI layer; authors conclude &quot;AI expands markets rather than merely shifting sales from non-adopters to adopters&quot;.</li><li><strong>BCG Retail Banking Report 2026</strong> (<code>3 Dec</code>, full PDF extracted) - <code>24%</code> of US AI-using customers switched their primary bank for a product in 12 months against <code>6%</code> of others; <code>$79bn</code> more revenue brought &quot;into play&quot; by 2030, which BCG states &quot;is not a forecast of revenue lost to AI&quot;.</li><li><strong>Same report, bank-side</strong> - AI spend of <code>5.7%</code> of revenue in 2026, highest of any sector in the index, against self-reported agentic AI value of <code>0.6-0.9%</code> of revenue. Across <code>111</code> surveyed banks the report contains no realised revenue figure attributed to AI by any named bank.</li><li><strong>Dollar General, Lululemon, AutoZone, Casey&#x27;s, Toll Brothers</strong> December calls - checked, no AI revenue or conversion attribution. Dollar General&#x27;s CFO tied higher SG&amp;A to accelerating AI plans without sizing either side.</li></ul>
+<div class="callout">The pattern across 69 logged days is unchanged and hardened this week: non-tech incumbents will state an AI conversion direction and will not state its magnitude. What changed is that the clearest expansion evidence now comes from an academic panel of firms too small to have an investor relations function, while the companies that do have one keep publishing adjectives.</div>
+<h4>Near-misses deliberately not logged</h4>
+<ul><li><strong>S3 insurance, new risk classes</strong> - Coalition&#x27;s affirmative AI endorsements (<code>2 Dec</code>) are included at no additional premium up to <code>$1bn</code> of insured revenue, so no revenue; and insuring AI risk is AI-as-customer, not ROI on deployed AI. Munich Re HSB and Armilla/Chaucer products predate the window.</li><li><strong>S3 pharma</strong> - rentosertib Phase III, GV20-0251 Phase 2a, Relay&#x27;s FDA meeting: clinical and regulatory milestones, zero disclosed revenue. No AI-discovered drug has a major-regulator approval, so there is no revenue to attribute.</li><li><strong>S3 healthcare diagnostics</strong> - the 2026 Physician Fee Schedule&#x27;s shorter-window RPM codes (<code>99445</code>, <code>99470</code>) genuinely open episodic monitoring, but no named health system has disclosed revenue against them. Failed the named-company test.</li><li><strong>S2 hospitality</strong> - Accor/IDeaS: <code>14%</code> ADR and <code>9.5%</code> RGI gains attributed to the Obvio franchisee group. Secondary sources disagree on whether the figures belong to Obvio or to Accor&#x27;s wider estate; failed verification against a document retrieved this run.</li><li><strong>S2 retail, vendor releases</strong> - Rezolve Ai&#x27;s customer releases for <strong>Dubarry</strong> (<code>18%</code> more online revenue on <code>4%</code> less traffic) and <strong>Intersport Elverys</strong> (<code>42%</code> revenue, <code>58%</code> conversion). Named non-tech deployers with specific numbers, but Tier D, issued by the vendor, with a results-may-vary disclaimer and no independent confirmation from either retailer.</li><li><strong>S2 marketing</strong> - Klaviyo&#x27;s <code>$50m+</code> of Composer-attributed Black Friday revenue is a vendor&#x27;s own attribution model applied to its customers&#x27; sales. Textbook denominator game, and the subject is software.</li><li><strong>Counter-evidence, surveys</strong> - PwC&#x27;s <code>56%</code> of CEOs seeing no financial benefit is the January 2026 survey fielded in late 2025; nothing new. McKinsey&#x27;s <code>94%</code> and the KPMG <code>8%</code> figures are already represented in the log by equivalent entries.</li><li><strong>AI-as-customer</strong> - Broadcom&#x27;s <code>$22.3bn</code> AI semiconductor revenue (<code>+245%</code>) and the near-doubling of server industry revenue are real money earned from the build-out on pre-existing SKUs. Not AI ROI on deployment.</li><li><strong>Near-miss on scope</strong> - Siemens&#x27; Q4 software ARR <code>+12%</code> on revenue above <code>EUR 7bn</code> is industrial software monetisation, not AI-attributed revenue; ISG&#x27;s AI revenue <code>+56%</code> to nearly <code>$34m</code> is an advisory firm selling AI services and, when asked how much was incremental client spend rather than existing engagements relabelled, gave no answer.</li></ul>
+<h4>Nearest dated catalysts</h4>
+<ul><li><strong>Costco</strong> Q2 FY2027, early March 2027 - fourth consecutive unsized &quot;triple digits&quot; would settle it.</li><li><strong>Ulta Beauty</strong> Q4 FY2026, March 2027 - last chance for the deploying company to put a number on the <code>3x</code>.</li><li><strong>Accenture</strong> FY27 Q1 (<code>18 Dec</code>) and <strong>FedEx</strong>, <strong>Nike</strong>, <strong>General Mills</strong>, <strong>Darden</strong> (<code>17-19 Dec</code>) - the only remaining non-tech calls of the year.</li><li><strong>NBER WP 36003</strong> - watch for a revision that controls for off-platform substitution; that is what separates S3 from S2 here.</li><li><strong>January 2026 earnings season</strong>, mid-January - the big-bank quarter, where TD&#x27;s raised <code>C$1.5bn</code>-by-2029 target and the Canadian cohort&#x27;s AI value claims get their first checkpoint.</li><li><strong>PwC 30th Global CEO Survey</strong>, expected mid-January 2027 - direct year-on-year read on the <code>56%</code>/<code>30%</code>/<code>26%</code> revenue-and-cost split.</li></ul></div>
+<article class="card candidate" data-shape="S3-CANDIDATE"
+  data-counter="0"
+  data-scope="main"
+  data-ledger="revenue"
+  style="--accent: var(--shape-s3-candidate)">
+  <div class="card-top">
+    <span class="company">NBER Working Paper 36003 - &#x27;AI as Shared Business Infrastructure: Firm Growth and the Distribution of Gains&#x27; (Barwick, Fang, Liu, Xu, Yuan; merchants on a leading Chinese e-commerce platform, firms with annual sales below RMB 5m)</span>
+    <span class="sector">Retail / e-commerce (research) · CN</span>
+    <span class="tag shape"><span class="swatch hollow" style="background:var(--shape-s3-candidate);color:var(--shape-s3-candidate)"></span>S3 candidate (unproven)</span>
+  </div>
+  <p class="claim">The first causal evidence this log has found that addresses the S2-versus-S3 question head-on, and it points to expansion. A leading Chinese e-commerce platform embedded a generative-AI system into the operating software its merchants use in 2024. On a matched difference-in-differences design over firms with annual sales below `RMB 5 million`, adoption raised monthly sales by `51.6%`, mainly through a `47.0%` increase in orders, with instrumental-variable estimates reported as confirming. The largest proportional gains accrue to the smallest firms. The market-level result is the load-bearing one: the authors conclude that &quot;AI expands markets rather than merely shifting sales from non-adopters to adopters&quot;, citing more sales by existing firms, more entry, and more new products in categories with greater pre-existing information frictions.</p>
+  <dl class="fields"><dt>Mechanism</dt><dd>Two channels the paper names. First, AI lowers the cost of routine merchant work - listing, copy, service, merchandising - with gains largest where those costs were highest relative to sales, which is the newly-economic channel. Second, it reduces information frictions, with gains largest in categories where demand is hard to predict and buyer-seller matching is poor.</dd><dt>Why this shape</dt><dd>S3-CANDIDATE, not S3, and the gap is specific. (c) capability gate: passes - generative AI embedded in merchant tooling in 2024, nothing from the 2019-era ML toolkit does this. (d) newly economic: passes - the paper&#x27;s own cost-of-routine-work channel is a unit-economics argument and the gradient runs to the smallest firms. (a) counterfactual purchase and (b) prior alternative: NOT established at buyer level. The expansion test is run within one platform&#x27;s categories, so it separates adopters from non-adopters on that platform but cannot rule out demand pulled from other platforms, from offline retail, or from other categories. That is exactly the boundary where S2 masquerades as S3. Promote only on evidence that total category spend rose, not platform-internal share. Also note what this is not: it is not a corporate disclosure, the merchants are unnamed, and the AI was supplied centrally by the platform rather than bought by each firm - which makes it a test of AI-as-infrastructure, closer to electrification than to a software purchase.</dd><dt>Status</dt><dd><strong>ESTIMATED</strong> — company's own internal attribution</dd><dt>Source</dt><dd><strong>Tier C</strong> — Third-party reporting — journalism, trade press, sell-side<br><a href="https://ideas.repec.org/p/nbr/nberwo/36003.html" rel="noopener">NBER Working Paper 36003 (RePEc/IDEAS and EconPapers records, both retrieved; nber.org was down during this run), 2026-11-16</a></dd><dt>Falsifier</dt><dd>A published version, or a follow-up, in which the market-expansion result does not survive controls for cross-platform and offline substitution, or in which the `51.6%` attenuates once the 2024 adopter cohort is followed past the first year. Equally falsifying: the gains proving to be a reallocation from non-adopting merchants on the same platform once general-equilibrium effects are modelled, which the adopter-vs-non-adopter design cannot settle on its own.</dd><dt>Confidence</dt><dd><strong>medium</strong> — Figures and the expansion quote verified identically against two independently retrieved bibliographic records. Unrefereed working paper, single platform, self-reported quality measures, and the expansion claim rests on category-level inference rather than total-consumption data.</dd></dl>
+</article>
+<article class="card" data-shape="S2"
+  data-counter="0"
+  data-scope="main"
+  data-ledger="revenue"
+  style="--accent: var(--shape-s2)">
+  <div class="card-top">
+    <span class="company">Boston Consulting Group - &#x27;Retail Banking Report 2026: Winning the AI-First Banking Customer&#x27; (REBEX Consumer Survey, Aug-Nov 2026; US n=2,424 of whom 703 AI users, plus eight other markets)</span>
+    <span class="sector">Banking (research) · Global (9 markets)</span>
+    <span class="tag shape"><span class="swatch" style="background:var(--shape-s2);color:var(--shape-s2)"></span>S2 — Share</span>
+  </div>
+  <p class="claim">The sharpest measured statement yet of the zero-sum reading of S2. In BCG&#x27;s December 2026 retail banking report, `24%` of US customers who have used generative AI for a financial decision say they switched their primary bank for one of their products in the past 12 months, against `6%` of other customers; Exhibit 4 is titled &quot;In Six of Eight Markets, Customers Who Use AI for Money Switched Their Primary Bank for a Product 2.5x to 5x as Often as Other Customers&quot;. BCG models `$636 billion` of 2025 retail banking revenue - almost a quarter of a `$2.67 trillion` pool, excluding China - as already &quot;in play&quot;, rising to `$967 billion` by 2030 in its scenario, of which AI-first customers bring `$79 billion` more annual revenue &quot;into play, all of it inert today&quot;. The report states plainly: &quot;it is not a forecast of revenue lost to AI&quot;, and the switching figures show &quot;an association rather than a cause&quot;.</p>
+  <dl class="fields"><dt>Mechanism</dt><dd>Consumer-side AI, not bank-side. An assistant makes a better rate or a better product visible, walks the customer through moving, and in a minority of cases executes the move. Deposits shift most, then investments, payments and consumer loans.</dd><dt>Why this shape</dt><dd>S2 by construction, and the clearest case the log has of it. Whoever wins the switched product wins a customer who already held that product somewhere - a competitor loses the sale and nothing new is created, which is why BCG frames the pool as revenue &#x27;in play&#x27; rather than revenue created. Logged because this log&#x27;s job includes distinguishing share-shifting from GDP-additive, and this is the mechanism of share-shifting measured on realised behaviour rather than intent. The same report also asserts the S3 mechanism without evidencing it: &quot;advice, personalized pricing, and small-ticket products that were not economical for banks to deliver will become affordable to offer&quot;, with investments accounting for `40%` of modelled growth in revenue in play. That is METHOD&#x27;s newly-economic test stated as a consulting expectation, with no bank yet selling it and no revenue attached - the reason it is not a second entry. Tier D and a consultant&#x27;s own survey, so weight accordingly; what keeps it above the bar is that the switching figure is reported behaviour over a defined 12 months on a disclosed nationally representative sample, not a sentiment score, and the `$79bn` is explicitly excluded from the claim as a scenario.</dd><dt>Status</dt><dd><strong>DISCLOSED</strong> — realized and reported</dd><dt>Source</dt><dd><strong>Tier D</strong> — Vendor case study or consultant survey — lowest tier<br><a href="https://web-assets.bcg.com/83/2b/840191e44841b326208e4b1b8391/2026-retail-banking-report-nov-2026-web.pdf" rel="noopener">BCG, &#x27;Retail Banking Report 2026: Winning the AI-First Banking Customer&#x27; (full PDF retrieved and text-extracted) and BCG press release, 3 Dec 2026, 2026-12-03</a></dd><dt>Falsifier</dt><dd>Bank-reported deposit and product churn through 2027. If disclosed attrition and switching rates at large retail banks do not rise as AI financial-assistant use spreads, the `24%`-versus-`6%` gap was selection - people who research with AI were already the switchers - and the association BCG itself declines to call causal is nothing more. Conversely, named banks disclosing elevated product-level churn attributed to AI-sourced comparison would confirm it.</dd><dt>Confidence</dt><dd><strong>medium</strong> — Figures and caveats verified verbatim from the full PDF text extracted during this run, not from secondary coverage. Downgraded for Tier D, self-selected AI-user cohorts, and the author&#x27;s commercial interest in banks feeling exposed.</dd></dl>
+</article>
+<article class="card counter" data-shape="S1"
+  data-counter="1"
+  data-scope="main"
+  data-ledger="revenue"
+  style="--accent: var(--shape-s1)">
+  <div class="card-top">
+    <span class="company">Costco Wholesale Corporation</span>
+    <span class="sector">Retail · US</span>
+    <span class="tag shape"><span class="swatch" style="background:var(--shape-s1);color:var(--shape-s1)"></span>S1 — Velocity</span><span class="tag counter">⚠ Counter-evidence</span>
+  </div>
+  <p class="claim">The falsifier written into this log&#x27;s 2026-09-26 Costco entry fired. On the Q1 FY2027 call (10 Dec 2026, 12 weeks ended 22 Nov) CFO Gary Millerchip said &quot;AI originated site traffic again grew triple digits this quarter and converted at a higher rate&quot; - a third consecutive quarter of the same unsized claim, with no dollars, no share of digitally enabled sales and no member count. New this quarter is capability, not measurement: &quot;we leveraged AI to enhance member search functionality&quot;, &quot;the launch of AI-summarized product reviews&quot; and &quot;We continue to enhance our product pages to make content more readable and optimized for large language models&quot;. Asked directly about personalization progress, Millerchip answered &quot;We&#x27;re still, I would say, in the relatively early innings with personalization&quot;, with the goal framed as &quot;improving the productivity in e-commerce and generating incremental value from retail media&quot;. CEO Ron Vachris listed &quot;AI-driven personalization&quot; among the year&#x27;s digital improvements. Digitally enabled sales grew `19.6%` (`19.7%` ex-FX).</p>
+  <dl class="fields"><dt>Mechanism</dt><dd>Product pages rewritten for LLM legibility so that assistants and AI search surface Costco items, producing referral traffic that converts above the site average; AI-summarised reviews on the product page; personalisation feeding e-commerce productivity and retail-media monetisation.</dd><dt>Why this shape</dt><dd>S1. Every disclosed quantity is an input - traffic growth and a directional conversion statement - and revenue conversion is conspicuously absent for the third consecutive quarter, which is precisely the condition the September entry named in advance. One inference worth stating because management will not: a channel more than doubling year on year sits inside total digitally enabled sales growing `19.6%`, so the AI-originated channel is still arithmetically small relative to the digital base. That is an inference from the two disclosed numbers, not a Costco statement.</dd><dt>Status</dt><dd><strong>DISCLOSED</strong> — realized and reported</dd><dt>Source</dt><dd><strong>Tier A</strong> — Primary and accountable — filing, transcript, formal guidance<br><a href="https://www.fool.com/earnings/call-transcripts/2026/12/11/costco-cost-q1-2027-earnings-call-transcript/" rel="noopener">Q1 FY2027 earnings call transcript, 10 Dec 2026, 2026-12-10</a></dd><dt>Falsifier</dt><dd>Q2 FY2027 (March 2027). A fourth consecutive unsized &quot;triple digits&quot; settles this as narrative furniture and the entry should be read as evidence that AI traffic is immaterial at Costco rather than unmeasured. Confirming instead: a dollar figure, a share of digitally enabled sales, a member count on the channel, or AI traffic named as a driver of the digital comp.</dd><dt>Confidence</dt><dd><strong>high</strong> — All quotes verified verbatim in the retrieved transcript; the absence of any revenue figure was checked by searching the transcript for the terms rather than inferred from a summary.</dd></dl>
+</article>
+<article class="card counter" data-shape="S1"
+  data-counter="1"
+  data-scope="main"
+  data-ledger="revenue"
+  style="--accent: var(--shape-s1)">
+  <div class="card-top">
+    <span class="company">Ulta Beauty, Inc.</span>
+    <span class="sector">Retail · US</span>
+    <span class="tag shape"><span class="swatch" style="background:var(--shape-s1);color:var(--shape-s1)"></span>S1 — Velocity</span><span class="tag counter">⚠ Counter-evidence</span>
+  </div>
+  <p class="claim">Direct test of the falsifier written into this log&#x27;s 2026-10-30 Ulta entry, and the quantification limb fired: Ulta&#x27;s own management did not repeat or quantify the `3x` conversion figure that Google Cloud CEO Thomas Kurian had attributed to the Ulta AI shopping assistant on Alphabet&#x27;s Q3 call. On Ulta&#x27;s Q3 FY2026 call (3 Dec 2026, eight days before this entry) CEO Kecia Steelman said only &quot;Together, these efforts are increasing conversion and positioning Ulta Beauty to lead in the next generation&quot; and &quot;Personalization is increasing relevance and generating incremental spend with our loyalty members&quot; - directional, no figure attached to either. She also disclosed a new channel, &quot;the launch of our ChatGPT plug-in experience&quot;, and said &quot;we continue to scale Ulta AI, our on-site shopping agent&quot;, again unsized. CFO Chris DelOrefice mentioned neither AI nor conversion, reporting &quot;e-commerce delivering low double-digit sales growth&quot; against consolidated comparable sales of `5.8%`, with `47 million` active loyalty members, up `3%`.</p>
+  <dl class="fields"><dt>Mechanism</dt><dd>On-site conversational shopping agent plus loyalty-data personalisation on a 47m-member base, now extended off-site into a ChatGPT plug-in - discovery and basket-building rather than pricing or assortment.</dd><dt>Why this shape</dt><dd>S1, and logged mainly for what it resolves about a vendor number. The `3x` came from the cloud provider that built the assistant, on the provider&#x27;s own earnings call; the deploying company has now had a full quarter to restate it and has not, which is the standing reason this log treats Tier-D and vendor-sourced figures as unconfirmed. The second limb of the October falsifier did not fire - e-commerce grew low double digits against a `5.8%` consolidated comp, so the digital channel did move - which leaves the honest reading as capability working at unknown magnitude rather than a debunked claim.</dd><dt>Status</dt><dd><strong>DISCLOSED</strong> — realized and reported</dd><dt>Source</dt><dd><strong>Tier A</strong> — Primary and accountable — filing, transcript, formal guidance<br><a href="https://www.fool.com/earnings/call-transcripts/2026/12/04/ulta-ulta-q3-2026-earnings-call-transcript/" rel="noopener">Q3 FY2026 earnings call transcript, 3 Dec 2026, 2026-12-03</a></dd><dt>Falsifier</dt><dd>Q4 FY2026 (March 2027). If Ulta quantifies the assistant - a conversion delta, attributed sales, or ChatGPT-channel revenue - the Google figure gains a corroborating denominator and this entry should be upgraded. If a third consecutive quarter passes with &#x27;increasing conversion&#x27; and no number while e-commerce growth decelerates toward the company comp, treat the `3x` as a cohort artefact of early adopters and drop it.</dd><dt>Confidence</dt><dd><strong>high</strong> — Quotes verified verbatim in the retrieved transcript, and the absence of a conversion figure or AI revenue figure was confirmed by searching the transcript text directly.</dd></dl>
+</article>
+<div class="appendix-rule" data-ledger="cost">Cost ledger — AI-attributed <em>cost</em> savings and productivity gains, on a 2×2 of sector (tech / non-tech) × function (software engineering / everything else). Tech subjects are in scope here, unlike the revenue log. <strong>A separate ledger: never counted in the S1–S3 revenue totals</strong>, because cost evidence is far more abundant than revenue evidence and pooling the two would bury the question this log exists to answer.</div>
+<article class="card counter" data-shape="C4"
+  data-counter="1"
+  data-scope="main"
+  data-ledger="cost"
+  style="--accent: var(--shape-c4)">
+  <div class="card-top">
+    <span class="company">Boston Consulting Group - &#x27;Retail Banking Report 2026&#x27; (Applied AI Index survey 2026, banking n=111; AI Risk Management Benchmark Survey 2026, 26 banks)</span>
+    <span class="sector">Banking · Global</span>
+    <span class="tag shape"><span class="swatch" style="background:var(--shape-c4);color:var(--shape-c4)"></span>C4 — Non-tech · non-engineering</span><span class="tag counter">⚠ Counter-evidence</span>
+  </div>
+  <p class="claim">A denominator and a numerator in the same report, and they do not flatter the trade. &quot;Banks report AI spending of 5.7% of revenue in 2026, more than any other sector in the index&quot; - self-reported planned 2026 spend, with a footnote that &quot;The index does not separate new money from relabeled technology spending&quot; and that a second question in the same index yields `5.6%`. Against that, the only figure the report gives for value realised is governance-cohort self-assessment: &quot;Banks that enforce all six controls enterprise-wide report 1.5 times the agentic AI value of banks with just one control - `0.9%` versus `0.6%` of revenue, self-reported.&quot; Separately, `61%` of index banks run agentic AI in production, `45%` have no enterprise-wide controls for AI agents, `5%` have all six, and self-rated leaders report `14` months from first AI investment to first measurable business impact against `17` for laggards.</p>
+  <dl class="fields"><dt>Mechanism</dt><dd>Cross-functional bank AI deployment - agents in service, operations and the commercial front line - measured as a company-defined &#x27;value&#x27; percentage of revenue rather than as a cost line that fell.</dd><dt>Why this shape</dt><dd>C4: non-tech sector, function other than software engineering, which is the cell that matters. METHOD&#x27;s trap 3 applies in full force - &#x27;agentic AI value&#x27; is an undefined composite and the report never says what it contains, whether cost avoidance, loss avoidance or revenue, nor whether inference and licensing costs are netted. Trap 1 also applies to the `61%`-in-production figure, which is adoption, not saving. The juxtaposition of `5.7%` of revenue spent against `0.6-0.9%` of revenue of claimed agentic value is mine, not BCG&#x27;s, and it is not an apples-to-apples ROI: the spend covers all AI, the value covers agentic AI only, both are self-reported, and the two come from different surveys with different samples. Stated that way it is still the most useful thing in the document - the sector that spends most as a share of revenue can self-report value worth a fraction of its own spend, and the report&#x27;s own guidance tells banks to &#x27;separate new investment from existing technology spending&#x27; and warns that &#x27;Released staff time is not automatically a cash saving&#x27;, which is an admission that neither side of the ratio is currently measured to a standard a CFO could defend.</dd><dt>Status</dt><dd><strong>ESTIMATED</strong> — company's own internal attribution</dd><dt>Source</dt><dd><strong>Tier D</strong> — Vendor case study or consultant survey — lowest tier<br><a href="https://web-assets.bcg.com/83/2b/840191e44841b326208e4b1b8391/2026-retail-banking-report-nov-2026-web.pdf" rel="noopener">BCG, &#x27;Retail Banking Report 2026: Winning the AI-First Banking Customer&#x27; (full PDF retrieved and text-extracted), 2026-12-03</a></dd><dt>Falsifier</dt><dd>The 2027 edition of the same index. If self-reported agentic AI value does not rise materially above `0.9%` of revenue while reported AI spend stays near `5.7%`, the gap is structural rather than a timing effect, and the cost case at banks is weaker than the volume of bank AI disclosure implies. A bank disclosing an audited, defined AI value figure in a filing would falsify the claim that nobody can measure this.</dd><dt>Confidence</dt><dd><strong>medium</strong> — All figures extracted verbatim from the retrieved PDF including footnotes. Self-reported, consultant-collected, composite metric with no definition, and the two surveys are explicitly stated not to be combinable.</dd></dl>
+</article>
+
+<footer>
+  <p>Built from <code>data/log.json</code> by <code>build.py</code>. Method and inclusion bar:
+  <a href="../METHOD.md">METHOD.md</a>. Every figure traces to a dated source; nothing is
+  reconstructed from memory.</p>
+</footer>
+</div>
+<script>
+(function () {
+  var root = document.documentElement;
+  var tbtn = document.getElementById('themebtn');
+  if (tbtn) tbtn.addEventListener('click', function () {
+    var dark = getComputedStyle(root).getPropertyValue('color-scheme').trim() === 'dark';
+    root.setAttribute('data-theme', dark ? 'light' : 'dark');
+  });
+
+  var vbtn = document.getElementById('viewbtn');
+  var tv = document.getElementById('tableview');
+  var cardsWrap = document.getElementById('cards');
+  if (vbtn && tv && cardsWrap) vbtn.addEventListener('click', function () {
+    var showTable = tv.hasAttribute('hidden');
+    if (showTable) { tv.removeAttribute('hidden'); cardsWrap.setAttribute('hidden', ''); vbtn.textContent = 'Card view'; }
+    else { tv.setAttribute('hidden', ''); cardsWrap.removeAttribute('hidden'); vbtn.textContent = 'Table view'; }
+  });
+
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip[data-filter]'));
+  function apply(f) {
+    chips.forEach(function (c) { c.setAttribute('aria-pressed', String(c.dataset.filter === f)); });
+    document.querySelectorAll('article.card').forEach(function (el) {
+      var ok = f === 'all'
+        || (f === 'counter' && el.dataset.counter === '1')
+        || el.dataset.shape === f;
+      el.style.display = ok ? '' : 'none';
+    });
+    document.querySelectorAll('.appendix-rule').forEach(function (r) {
+      var sel = 'article.card[data-ledger="' + r.dataset.ledger + '"]';
+      var any = false;
+      var n = r.nextElementSibling;
+      while (n && n.matches(sel)) {
+        if (n.style.display !== 'none') { any = true; break; }
+        n = n.nextElementSibling;
+      }
+      r.style.display = any ? '' : 'none';
+    });
+    document.querySelectorAll('.daygroup').forEach(function (g) {
+      var any = Array.prototype.slice.call(g.querySelectorAll('article.card'))
+        .some(function (el) { return el.style.display !== 'none'; });
+      g.style.display = (f === 'all' || any) ? '' : 'none';
+    });
+  }
+  chips.forEach(function (c) { c.addEventListener('click', function () { apply(c.dataset.filter); }); });
+})();
+</script>
+</body>
+</html>
