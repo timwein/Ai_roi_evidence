@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026-12-18 — AI ROI Evidence</title>
+<meta name="description" content="A running log of verified evidence that non-software corporations are getting top-line revenue impact from AI.">
+<style>
+:root {
+  color-scheme: light;
+  --surface-1: #fcfcfb;
+  --surface-2: #f4f3f0;
+  --border: #dedcd6;
+  --border-strong: #c3c1b9;
+  --text-primary: #0b0b0b;
+  --text-secondary: #52514e;
+  --text-muted: #78766f;
+  --good: #0ca30c;
+  --critical: #d03b3b;
+  --shape-s3: #2a78d6;
+  --shape-s3-candidate: #2a78d6;
+  --shape-s2: #eb6834;
+  --shape-s1: #1baf7a;
+  --shape-c1: #5c6672;
+  --shape-c2: #5c6672;
+  --shape-c3: #5c6672;
+  --shape-c4: #5c6672;
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) {
+    color-scheme: dark;
+    --surface-1: #1a1a19;
+    --surface-2: #232322;
+    --border: #383835;
+    --border-strong: #4d4c48;
+    --text-primary: #ffffff;
+    --text-secondary: #c3c2b7;
+    --text-muted: #99978d;
+    --shape-s3: #3987e5;
+    --shape-s3-candidate: #3987e5;
+    --shape-s2: #d95926;
+    --shape-s1: #199e70;
+    --shape-c1: #8b95a3;
+    --shape-c2: #8b95a3;
+    --shape-c3: #8b95a3;
+    --shape-c4: #8b95a3;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --surface-1: #1a1a19;
+  --surface-2: #232322;
+  --border: #383835;
+  --border-strong: #4d4c48;
+  --text-primary: #ffffff;
+  --text-secondary: #c3c2b7;
+  --text-muted: #99978d;
+    --shape-s3: #3987e5;
+    --shape-s3-candidate: #3987e5;
+    --shape-s2: #d95926;
+    --shape-s1: #199e70;
+    --shape-c1: #8b95a3;
+    --shape-c2: #8b95a3;
+    --shape-c3: #8b95a3;
+    --shape-c4: #8b95a3;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--surface-1);
+  color: var(--text-primary);
+  font: 16px/1.6 ui-sans-serif, -apple-system, "Segoe UI", Inter, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+.wrap { max-width: 1080px; margin: 0 auto; padding: 40px 24px 96px; }
+a { color: inherit; }
+
+header.masthead { border-bottom: 1px solid var(--border); padding-bottom: 28px; margin-bottom: 32px; }
+.eyebrow { font-size: 12px; letter-spacing: .09em; text-transform: uppercase; color: var(--text-muted); font-weight: 600; }
+h1 { font-size: clamp(26px, 4vw, 38px); line-height: 1.15; margin: 10px 0 12px; letter-spacing: -.02em; }
+.standfirst { color: var(--text-secondary); max-width: 68ch; margin: 0 0 18px; }
+.meta-row { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 13px; color: var(--text-muted); align-items: center; }
+.btn {
+  font: inherit; font-size: 13px; padding: 5px 12px; border-radius: 999px;
+  border: 1px solid var(--border-strong); background: var(--surface-1);
+  color: var(--text-secondary); cursor: pointer;
+}
+.btn:hover { border-color: var(--text-muted); color: var(--text-primary); }
+
+/* ---- stat tiles: a hero number needs no plot, so no hover layer here ---- */
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 0 0 14px; }
+.tile { background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; }
+.tile .k { font-size: 11px; letter-spacing: .07em; text-transform: uppercase; color: var(--text-muted); font-weight: 600; display: flex; align-items: center; gap: 7px; }
+.tile .v { font-size: 30px; font-weight: 650; letter-spacing: -.02em; margin-top: 6px; font-variant-numeric: tabular-nums; }
+.tile .s { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+.swatch { width: 9px; height: 9px; border-radius: 2px; flex: none; }
+.swatch.hollow { background: transparent !important; border: 2px dashed currentColor; width: 10px; height: 10px; }
+
+.filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 24px 0 8px; align-items: center; }
+.filters .lab { font-size: 12px; text-transform: uppercase; letter-spacing: .07em; color: var(--text-muted); font-weight: 600; margin-right: 4px; }
+.chip {
+  font: inherit; font-size: 13px; padding: 5px 13px; border-radius: 999px; cursor: pointer;
+  border: 1px solid var(--border-strong); background: var(--surface-1); color: var(--text-secondary);
+  display: inline-flex; align-items: center; gap: 7px;
+}
+.chip[aria-pressed="true"] { background: var(--text-primary); color: var(--surface-1); border-color: var(--text-primary); }
+.chip[aria-pressed="true"] .swatch.hollow { border-color: var(--surface-1); }
+
+.daygroup { margin-top: 34px; }
+.dayhead { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; border-bottom: 1px solid var(--border); padding-bottom: 7px; margin-bottom: 16px; }
+.dayhead h2 { font-size: 15px; margin: 0; letter-spacing: .02em; font-variant-numeric: tabular-nums; }
+.dayhead .perma { font-size: 12px; color: var(--text-muted); text-decoration: none; }
+.dayhead .perma:hover { color: var(--text-primary); text-decoration: underline; }
+
+.card {
+  background: var(--surface-2); border: 1px solid var(--border);
+  border-left: 3px solid var(--accent); border-radius: 10px;
+  padding: 16px 18px; margin-bottom: 12px;
+}
+.card.candidate { border-left-style: dashed; }
+.card.counter { border-left-color: var(--critical); }
+.card-top { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 8px; }
+.company { font-weight: 650; font-size: 17px; letter-spacing: -.01em; }
+.sector { font-size: 13px; color: var(--text-muted); }
+.tag {
+  font-size: 11px; font-weight: 650; letter-spacing: .05em; text-transform: uppercase;
+  padding: 3px 8px; border-radius: 5px; border: 1px solid var(--border-strong);
+  color: var(--text-secondary); background: var(--surface-1); display: inline-flex; align-items: center; gap: 6px;
+}
+.tag.shape { border-color: var(--accent); }
+.tag.counter { border-color: var(--critical); color: var(--critical); }
+.claim { font-size: 16px; margin: 0 0 12px; }
+dl.fields { display: grid; grid-template-columns: 132px 1fr; gap: 5px 16px; margin: 0; font-size: 14px; }
+dl.fields dt { color: var(--text-muted); font-size: 12px; text-transform: uppercase; letter-spacing: .05em; font-weight: 600; padding-top: 3px; }
+dl.fields dd { margin: 0; color: var(--text-secondary); }
+dl.fields dd strong { color: var(--text-primary); font-weight: 600; }
+@media (max-width: 620px) { dl.fields { grid-template-columns: 1fr; gap: 1px 0; } dl.fields dt { padding-top: 9px; } }
+
+.assessment { background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 16px 20px 18px; margin-bottom: 12px; }
+.assessment h3 { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--text-muted); margin: 0 0 10px; }
+.assessment p { margin: 0 0 11px; color: var(--text-secondary); font-size: 15px; line-height: 1.62; }
+.assessment > *:last-child { margin-bottom: 0; }
+.assessment h4 {
+  font-size: 11.5px; text-transform: uppercase; letter-spacing: .07em; font-weight: 700;
+  color: var(--text-muted); margin: 20px 0 8px; padding-top: 13px;
+  border-top: 1px solid var(--border);
+}
+.assessment h4:first-of-type { margin-top: 14px; }
+.assessment ul { margin: 0 0 11px; padding-left: 0; list-style: none; }
+.assessment li {
+  position: relative; margin: 0 0 8px; padding-left: 17px;
+  color: var(--text-secondary); font-size: 15px; line-height: 1.58;
+}
+.assessment li:last-child { margin-bottom: 0; }
+.assessment li::before {
+  content: ""; position: absolute; left: 3px; top: .62em;
+  width: 5px; height: 5px; border-radius: 50%; background: var(--text-muted); opacity: .55;
+}
+.assessment strong { color: var(--text-primary); font-weight: 650; }
+.assessment code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .89em;
+  background: var(--surface-1); border: 1px solid var(--border);
+  border-radius: 4px; padding: 1px 5px; color: var(--text-primary);
+  font-variant-numeric: tabular-nums; white-space: nowrap;
+}
+.assessment .callout {
+  border-left: 3px solid var(--text-muted);
+  background: var(--surface-1); border-radius: 0 7px 7px 0;
+  padding: 11px 15px; margin: 0 0 13px;
+  color: var(--text-primary); font-size: 15.5px; line-height: 1.55;
+}
+.empty-note { color: var(--text-muted); font-style: italic; font-size: 15px; }
+.appendix-rule { margin: 26px 0 14px; padding: 9px 14px; border: 1px dashed var(--border-strong); border-radius: 8px; font-size: 13px; color: var(--text-muted); }
+.appendix-rule[data-ledger="cost"] { border-color: var(--shape-c4); border-left-width: 3px; border-left-style: solid; }
+.costmatrix { margin: 0 0 16px; }
+.costmatrix table { border-collapse: collapse; font-size: 13px; }
+.costmatrix caption { caption-side: top; text-align: left; color: var(--text-muted); font-size: 12px; padding-bottom: 7px; }
+.costmatrix th, .costmatrix td { border: 1px solid var(--border); padding: 8px 14px; text-align: left; }
+.costmatrix thead th { font-size: 11px; letter-spacing: .07em; text-transform: uppercase; color: var(--text-muted); }
+.costmatrix tbody th { font-weight: 550; color: var(--text-secondary); background: var(--surface-2); }
+.costmatrix .mv { font-size: 20px; font-weight: 650; font-variant-numeric: tabular-nums; }
+.costmatrix .mk { font-size: 11px; color: var(--shape-c4); font-weight: 650; letter-spacing: .04em; }
+
+table.tv { border-collapse: collapse; width: 100%; font-size: 13.5px; margin-top: 10px; }
+table.tv th, table.tv td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+table.tv th { color: var(--text-muted); font-size: 11px; text-transform: uppercase; letter-spacing: .06em; }
+#tableview[hidden] { display: none; }
+
+footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--border); font-size: 13px; color: var(--text-muted); }
+footer a { color: var(--text-secondary); }
+.dayindex { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.dayindex a { font-size: 12px; font-variant-numeric: tabular-nums; padding: 3px 9px; border: 1px solid var(--border); border-radius: 6px; text-decoration: none; color: var(--text-secondary); }
+.dayindex a:hover { border-color: var(--text-muted); color: var(--text-primary); }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="masthead">
+  <div class="eyebrow"><a href="../index.html">← All days</a></div>
+  <h1>2026-12-18</h1>
+  <p class="standfirst">2
+  revenue finding(s) in the main log, 2 in the appendix, 1 in the cost ledger.</p>
+</header>
+<div class="assessment"><h3>Assessment</h3><div class="callout">Five findings, no S3, and the one entry closest to the S3 question is counter-evidence: three frontier models given real money and <code>77</code> hours to run <code>15</code> real businesses produced <code>$825.91</code> of revenue and lost money on every single one.</div>
+<p>The revenue side of the week is two German retailers making the identical unbaselined claim - conversion doubled, magnitude withheld - one month apart.</p>
+<h4>Sources read</h4>
+<ul><li><strong>Ceconomy (MediaMarktSaturn)</strong> annual press conference FY2025/26, transcript <code>14 Dec</code> - CEO Remko Rijnders: the AI shopping assistant is &quot;now available in our web shops across all countries&quot; and &quot;we are already seeing higher conversion rate among active users&quot;. In Q&amp;A he went further - &quot;our conversion rate doubling at the moment&quot; - with no baseline, no period and no metric definition. Group sales <code>EUR 24bn</code> (<code>+4.1%</code>), online <code>+11%</code>, Marketplace GMV <code>+56%</code> to <code>EUR 822m</code>. Precise where it suits, adjectival where it does not.</li><li><strong>Otto</strong> at K5, reported <code>17 Nov</code> and unlogged until now - <code>11</code> conversation rounds in voice mode against about <code>2</code> in text, and &quot;eine doppelt so hohe Conversion-Rate&quot;. The reporting outlet disclaims it in the same breath: the figures come from the company, comparability is open, &quot;Eine unabhaengige Bestaetigung ist das nicht&quot;. Still in beta nine months after launch.</li><li><strong>CarMax</strong> Q3 FY2027 call <code>17 Dec</code> - CEO Keith Barr: &quot;100% of our inbound calls to our CEC and our stores are being handled by AI&quot;, and <code>60%</code> of first collection calls via Salient. CFO Enrique Mayor-Mora, same call: contact-centre staffing peaked &quot;over 3,000 associates&quot; and &quot;We ended this quarter with 900&quot;, <code>-30%</code> year on year - credited to &quot;investments in technology and efficiency improvements&quot;, not to AI, with the <code>$200m</code> target parked under &quot;Run Lean&quot;.</li><li><strong>Iambic Therapeutics / Takeda</strong> release <code>17 Dec</code> - a second preclinical milestone &quot;triggering a $4 million payment&quot;, hit &quot;within 10 months of announcing the collaboration&quot;. Eligibility &quot;could exceed $1.7 billion&quot;. Appendix, because Iambic is AI-native; S2, because absent the AI Takeda buys this discovery work from somebody.</li><li><strong>Andon Labs MMM-Bench</strong>, run <code>30 Nov - 3 Dec</code> - <code>15</code> businesses, <code>$1,000</code> of capital each, <code>12</code> paid orders, <code>$825.91</code> total revenue, zero profitable. The model that ranked first on profit made zero sales, because it spent least on ads.</li></ul>
+<div class="callout">The two German retailers are the week&#x27;s real finding. Two large, independent, non-tech retailers in the same market described the same AI shopping assistant result in the same words - conversion doubled - and neither attached a denominator, a period or a revenue figure. A number stated twice in two companies without a baseline is a genre, not a measurement.</div>
+<p>A second pattern, now four weeks old: the most quantified AI revenue evidence keeps coming from entities with no investor-relations function to protect - an academic panel of sub-<code>RMB 5m</code> merchants on <code>11 Dec</code>, an eval lab&#x27;s <code>$825.91</code> this week - while the companies with one publish adjectives.</p>
+<h4>Near-misses deliberately not logged</h4>
+<ul><li><strong>S3 insurance, new risk classes</strong> - the trade flow this week runs the other way: ISO&#x27;s generative-AI exclusion in commercial general liability, and reporting that state regulators approved most carrier requests to exclude AI damages. PICC&#x27;s standalone generative-AI cover and Armilla&#x27;s AI-liability policy are real new SKUs but are AI-as-customer, not ROI on deployed AI, and neither disclosed premium.</li><li><strong>S3 pharma</strong> - Gilead/Genesis (<code>$25m</code> upfront, up to <code>$1.3bn</code> across five targets, <code>2 Dec</code>) and Chugai/Frontier (<code>$20m</code> upfront, up to <code>$1.026bn</code>, <code>14 Dec</code>) are deal announcements with no result; the Chugai terms appeared in one source only. Failed the pilots-and-announcements test.</li><li><strong>S3 healthcare diagnostics</strong> - Cardio Diagnostics has a PLA code and a CMS rate of <code>$854</code> per test with an India launch planned by end-December, and Lucid Diagnostics has nationwide Medicare cover for EsoGuard. Both are reimbursement and volume stories with no disclosed revenue; both read off AI-generated filing summaries, not the 8-Ks. Failed verification and the number test.</li><li><strong>S3 industrials, autonomy as a new line</strong> - Deere discloses no autonomy revenue and no kit count; Caterpillar gives a truck count (<code>827</code> at end-2025) with no income attached; Komatsu disclosed nothing against its thousandth autonomous truck. Three incumbents, one shape, zero revenue lines.</li><li><strong>S3 professional services</strong> - the KPMG <code>$12bn</code> new-revenue target against <code>$2bn</code> of committed spend appears only in aggregator blogs, and consultancies are out of scope as subjects anyway.</li><li><strong>S2 insurance, Yuanbao</strong> - Q3 2026 revenue <code>RMB 1.44bn</code>, <code>+24%</code>, reported <code>17 Dec</code>, carried under an aggregator headline reading &quot;Revenue Jumps <code>24%</code> as AI and Advertising&quot;. The body attributes the growth to insurance distribution and a new advertising business; no executive attributed revenue to AI. Textbook attribution laundering, by the headline writer rather than the company.</li><li><strong>S2 banking, cross-sell</strong> - BPER Banca&#x27;s <code>74%</code>-versus-<code>10%</code> cross-sell figure and the DBS and PwC numbers all trace to vendor pages, not to bank disclosure. Tier D.</li><li><strong>S2 retail media</strong> - no December retailer disclosure exists yet; Q3 figures (Amazon ads <code>+11%</code>, Walmart Connect decelerating <code>43%</code> to <code>36%</code>, Target <code>+23%</code> to <code>$296m</code>) are already-known and not AI-attributed.</li><li><strong>Counter-evidence, surveys</strong> - the MIT NANDA <code>95%</code>, S&amp;P <code>42%</code> abandonment and RAND <code>80%</code> figures circulating this week are all 2025 vintage recycled by blogs; the McKinsey <code>37%</code>-of-EBIT figure is already represented in the log.</li><li><strong>AI-as-capability test, failed</strong> - Accenture&#x27;s Q1 FY27 bookings of <code>$21.45bn</code> (<code>17 Dec</code>) are a consultancy selling AI services, and the company has stopped reporting its AI revenue line separately. Out of scope as subject, and a disclosure that went backwards.</li><li><strong>Checked, nothing attributed</strong> - General Mills Q2 FY2027, Lennar, Darden, Nike and FedEx December calls: no AI revenue, conversion or cost attribution found.</li></ul>
+<h4>Nearest dated catalysts</h4>
+<ul><li><strong>Mid-January 2027 bank quarter</strong> - the first checkpoint on TD&#x27;s raised <code>C$1.5bn</code>-by-2029 target and on the BCG finding that <code>24%</code> of US AI-using customers switched primary bank.</li><li><strong>PwC 30th Global CEO Survey</strong>, expected mid-January - year-on-year read on the <code>56%</code>/<code>30%</code>/<code>26%</code> revenue-and-cost split.</li><li><strong>Ceconomy H1 FY2026/27</strong>, expected spring - whether the conversion doubling ever acquires a denominator.</li><li><strong>The next MMM-Bench run</strong> - Andon Labs expects autonomous businesses to proliferate &#x27;within months&#x27;; a second zero-profit run would date the autonomous-revenue thesis rather than merely qualify it.</li><li><strong>Iambic&#x27;s third Takeda milestone</strong> - the pace test on AI-accelerated discovery.</li></ul></div>
+<article class="card" data-shape="S1"
+  data-counter="0"
+  data-scope="main"
+  data-ledger="revenue"
+  style="--accent: var(--shape-s1)">
+  <div class="card-top">
+    <span class="company">Ceconomy AG (MediaMarktSaturn)</span>
+    <span class="sector">Retail · DE</span>
+    <span class="tag shape"><span class="swatch" style="background:var(--shape-s1);color:var(--shape-s1)"></span>S1 — Velocity</span>
+  </div>
+  <p class="claim">A EUR 24bn European electronics retailer put a conversion claim on the record for its AI shopping assistant and then declined, twice, to give it a baseline. At the annual press conference for financial year 2025/26 (transcript published 14 Dec 2026) CEO Remko Rijnders said in prepared remarks: &quot;Our AI shopping assistant is now available in our web shops across all countries&quot; and &quot;It helps customers find suitable products, and we are already seeing higher conversion rate among active users.&quot; Asked in Q&amp;A by Darja Lema of Bloomberg Intelligence whether agentic AI and ChatGPT shopping are a headwind, Rijnders answered that the company sees &quot;our conversion rate doubling at the moment&quot;, offered as evidence that customers accept agentic commerce. The transcript attaches no baseline, no period and no definition to the doubling. Group sales were `EUR 24bn`, up `4.1%` reported and `5.3%` adjusted; online sales up `11%`; online share `28.1%` including Marketplace; Marketplace GMV up `56%` to `EUR 822m`.</p>
+  <dl class="fields"><dt>Mechanism</dt><dd>A generative shopping assistant deployed in MediaMarktSaturn web shops in every country, which takes a customer&#x27;s requirement in natural language and narrows the catalogue to candidate products. Revenue path: more of the visitors who engage with it buy. A separate in-store assistant for employees is in test in more than 50 German stores and is not part of the conversion claim.</dd><dt>Why this shape</dt><dd>S1, not S2: both disclosed figures are input metrics (conversion rate of assistant users, conversion rate &#x27;doubling&#x27;), with no revenue, no order count and no share of online sales attached. Revenue conversion was conspicuously absent - Rijnders had the floor at an annual results conference, quoted precise figures for Marketplace GMV and online share in the same remarks, and gave the AI assistant adjectives. The group&#x27;s `11%` online growth bounds how much any assistant channel can be contributing.</dd><dt>Status</dt><dd><strong>DISCLOSED</strong> — realized and reported</dd><dt>Source</dt><dd><strong>Tier A</strong> — Primary and accountable — filing, transcript, formal guidance<br><a href="https://za.investing.com/news/stock-market-news/earnings-call-transcript-ceconomy-posts-strong-q4-2026-results-lifts-outlook-93CH-4626907" rel="noopener">Annual press conference for financial year 2025/26 (Q4 FY2026 results call), transcript, 2026-12-14</a></dd><dt>Falsifier</dt><dd>At the FY2026/27 half-year or annual presentation, either a sized number appears (orders, revenue or share of online sales through the assistant) or the conversion claim is repeated a third time with no magnitude, or drops out of prepared remarks entirely. The second and third outcomes mean this was narrative.</dd><dt>Confidence</dt><dd><strong>medium</strong> — Tier A setting and a CEO on the record, verified in a transcript retrieved this run; but the headline &#x27;doubling&#x27; has no baseline, no period and no stated metric definition, and the transcript is a third-party rendering rather than the company&#x27;s own publication.</dd></dl>
+</article>
+<article class="card" data-shape="S1"
+  data-counter="0"
+  data-scope="main"
+  data-ledger="revenue"
+  style="--accent: var(--shape-s1)">
+  <div class="card-top">
+    <span class="company">Otto (Otto Group)</span>
+    <span class="sector">Retail · DE</span>
+    <span class="tag shape"><span class="swatch" style="background:var(--shape-s1);color:var(--shape-s1)"></span>S1 — Velocity</span>
+  </div>
+  <p class="claim">The same unbaselined doubling, from the other large German online retailer, one month earlier and unlogged until now. At a K5 conversation reported on 17 Nov 2026, Boris Ewenstein of Otto said the retailer&#x27;s AI purchase-advice assistant produces &quot;durchschnittlich elf Gespraechsrunden und eine doppelt so hohe Conversion-Rate&quot; - on average eleven conversation rounds and a conversion rate twice as high - against &quot;rund zwei Gespraechsrunden bei textbasierter Interaktion&quot;, around two rounds in text-based interaction. The assistant has been in Otto&#x27;s own app since early March 2026, built on Google Gemini, and the company still described it as a beta. The reporting outlet states plainly of the figures: &quot;Die Zahlen stammen aus dem Unternehmen und lassen wichtige Fragen zur Vergleichbarkeit offen&quot; and &quot;Eine unabhaengige Bestaetigung ist das nicht&quot; - the numbers come from the company, leave important comparability questions open, and are not independently confirmed.</p>
+  <dl class="fields"><dt>Mechanism</dt><dd>A Gemini-based conversational purchase adviser inside the Otto app. Voice mode sustains roughly eleven turns against about two in text, and the longer dialogue is credited with the higher conversion. Revenue path: deeper qualification of intent inside the app converts more app sessions into orders.</dd><dt>Why this shape</dt><dd>S1: a conversion and engagement metric with no revenue, no order volume and no share of app sales. Revenue conversion conspicuously absent, and the tool was still in beta nine months after launch. Not S3 - these are Otto&#x27;s existing customers in its existing app buying the same catalogue; absent the assistant they would have bought from Otto or a competitor.</dd><dt>Status</dt><dd><strong>ESTIMATED</strong> — company's own internal attribution</dd><dt>Source</dt><dd><strong>Tier C</strong> — Third-party reporting — journalism, trade press, sell-side<br><a href="https://onlinemarktplatz.de/295706/ottos-ki-kaufberatung-conversion-k5/" rel="noopener">onlinemarktplatz.de, report of a K5 conversation (Frank Weyermann), 2026-11-17</a></dd><dt>Falsifier</dt><dd>Otto Group&#x27;s next annual or half-year reporting either sizes the assistant (orders, GMV share, revenue) or the doubling never reappears in a company-issued document. A figure that only ever lives in conference remarks, never in reporting, is the tell.</dd><dt>Confidence</dt><dd><strong>low</strong> — Tier C, company-sourced figure relayed by trade press, no baseline definition, no sample size, no period, and the reporting journalist explicitly disclaims independent confirmation. Logged because the company and the figure are named and the source is dated, and because it matches Ceconomy&#x27;s claim shape exactly; the speaker&#x27;s role is named by the source as &#x27;Boris Ewenstein&#x27; without a title, which this log has not independently verified.</dd></dl>
+</article>
+<div class="appendix-rule" data-ledger="appendix">Appendix — revenue findings of <em>any</em> shape whose subject is out of scope (software / AI-native). Kept visible so the S3 picture is not artificially empty and the incumbent-vs-entrant split stays measurable. <strong>Not counted in the revenue totals above.</strong></div>
+<article class="card counter" data-shape="S3"
+  data-counter="1"
+  data-scope="appendix"
+  data-ledger="appendix"
+  style="--accent: var(--shape-s3)">
+  <div class="card-top">
+    <span class="company">Andon Labs - &#x27;Make Me a Million-Bench&#x27; (MMM-Bench): 15 autonomous businesses run by Claude Fable 5.2, GPT-6.2 Astra and Gemini 4 Neon</span>
+    <span class="sector">Research / AI evaluation · US</span>
+    <span class="tag shape"><span class="swatch" style="background:var(--shape-s3);color:var(--shape-s3)"></span>S3 — New TAM</span><span class="tag counter">⚠ Counter-evidence</span>
+  </div>
+  <p class="claim">The strongest counter-evidence retrieved this run, and it goes to the most expansive version of the S3 thesis: that AI itself creates new businesses and new demand. Andon Labs gave three frontier models `$1,000` each to run five real businesses apiece on the Pion platform - choosing the idea, building the product, buying ads, serving customers, with no human help - over `77` hours. Across all `15` businesses, customers placed `12` paid orders for total revenue of `$825.91`. Every one of the `15` lost money. Per-business average loss: Astra `-$89`, Fable `-$203`, Neon `-$256`. The model that ranked first on profit made `0` sales and ranked first by spending least on ads. Andon Labs&#x27; own conclusion: &quot;Frontier AI models are not yet good enough to make a profit fully autonomously, but they are close.&quot;</p>
+  <dl class="fields"><dt>Mechanism</dt><dd>Not a deployment. A controlled test of whether frontier models can originate and operate revenue-generating businesses unaided - the clean form of the question every autonomous-agent revenue claim gestures at.</dd><dt>Why this shape</dt><dd>Appendix and counter-evidence, tagged to S3 because S3 is the claim it tests: AI generating demand that did not previously exist. Subject is out of scope for the main log (AI models, not a deploying corporation). The result is unambiguous on the narrow question - `$825.91` of revenue from `15` businesses and `$15,000` of capital, zero profitable - and it is the first quantified read this log has on autonomous agents as revenue originators rather than as tools inside an existing firm. Caveats are the authors&#x27; own: `n=15`, `77` hours, and results that &#x27;may partly reflect luck&#x27;.</dd><dt>Status</dt><dd><strong>DISCLOSED</strong> — realized and reported</dd><dt>Source</dt><dd><strong>Tier B</strong> — Company-issued, unaudited — press release, exec interview<br><a href="https://andonlabs.com/evals/mmm-bench" rel="noopener">Andon Labs, MMM-Bench evaluation page (run 30 Nov - 3 Dec 2026), 2026-12-05</a></dd><dt>Falsifier</dt><dd>A re-run on later models that produces one profitable business, or a sharp rise in revenue per business at constant capital and horizon. Andon Labs expects this within months; if the next run still produces zero profitable businesses, the autonomous-revenue thesis has a dating problem, not just a capability problem.</dd><dt>Confidence</dt><dd><strong>high</strong> — Figures read off the lab&#x27;s own results page retrieved this run, with per-business profit and loss itemised; the only soft point is the publication date, which the page does not state and which secondary coverage puts at 5 Dec 2026.</dd></dl>
+</article>
+<article class="card" data-shape="S2"
+  data-counter="0"
+  data-scope="appendix"
+  data-ledger="appendix"
+  style="--accent: var(--shape-s2)">
+  <div class="card-top">
+    <span class="company">Iambic Therapeutics Inc. (Nasdaq: IAM), in collaboration with Takeda</span>
+    <span class="sector">Pharma / biotech · US</span>
+    <span class="tag shape"><span class="swatch" style="background:var(--shape-s2);color:var(--shape-s2)"></span>S2 — Share</span>
+  </div>
+  <p class="claim">A dated, cashed AI-discovery revenue event, which is rarer in this sector than the billion-dollar headline numbers suggest. In a release dated 17 Dec 2026 Iambic announced &quot;achievement of a second preclinical milestone in its technology and drug discovery collaboration with Takeda, triggering a $4 million payment to Iambic&quot;, and stated that &quot;The milestone was achieved within 10 months of announcing the collaboration&quot;, announced February 2026. Iambic is &quot;eligible to receive success-based milestone payments that could exceed $1.7 billion&quot; plus royalties on net sales. CEO Tom Miller: &quot;Takeda has entrusted us with high-priority drug discovery programs, and our job is to advance them quickly and rigorously.&quot; The `$4m` is realized; the `$1.7bn` is a ceiling on contingent payments, not revenue.</p>
+  <dl class="fields"><dt>Mechanism</dt><dd>Iambic&#x27;s generative chemistry and property-prediction stack designs and prioritises candidate molecules against Takeda&#x27;s targets; hitting a contractually defined preclinical milestone releases a cash payment. Revenue is the milestone payment itself, not a drug.</dd><dt>Why this shape</dt><dd>Appendix: Iambic is an AI-native biotech, out of scope as a subject for the main revenue log, and is logged here as a comparator - entrants quantify what incumbents will not. S2, not S3: test (a) fails. Absent Iambic&#x27;s AI, Takeda would have run these discovery programmes internally or with a conventional discovery partner or CRO; the buyer would have bought something similar from somebody, so a competing discovery provider lost this work. The `10` months is a genuine velocity claim, but unlike almost every S1 in this log the revenue conversion is disclosed alongside it, which is why it is logged as S2.</dd><dt>Status</dt><dd><strong>DISCLOSED</strong> — realized and reported</dd><dt>Source</dt><dd><strong>Tier B</strong> — Company-issued, unaudited — press release, exec interview<br><a href="https://finance.yahoo.com/healthcare/articles/iambic-achieves-second-preclinical-milestone-130000311.html" rel="noopener">Iambic Therapeutics press release (GlobeNewswire), 2026-12-17</a></dd><dt>Falsifier</dt><dd>The third milestone slips materially past the pace the first two set, or Takeda does not expand the collaboration at the next renewal point - either would mean the speed was programme-specific luck rather than a capability. The harder falsifier: no molecule from this collaboration enters the clinic.</dd><dt>Confidence</dt><dd><strong>medium</strong> — Tier B, issuer-written, and Yahoo labels it a paid press release; the `$4m` and the 10-month timeline are specific and would be embarrassing to walk back, but there is no Takeda-side confirmation and no detail on what the preclinical milestone required.</dd></dl>
+</article>
+<div class="appendix-rule" data-ledger="cost">Cost ledger — AI-attributed <em>cost</em> savings and productivity gains, on a 2×2 of sector (tech / non-tech) × function (software engineering / everything else). Tech subjects are in scope here, unlike the revenue log. <strong>A separate ledger: never counted in the S1–S3 revenue totals</strong>, because cost evidence is far more abundant than revenue evidence and pooling the two would bury the question this log exists to answer.</div>
+<article class="card" data-shape="C4"
+  data-counter="0"
+  data-scope="main"
+  data-ledger="cost"
+  style="--accent: var(--shape-c4)">
+  <div class="card-top">
+    <span class="company">CarMax, Inc.</span>
+    <span class="sector">Retail - automotive · US</span>
+    <span class="tag shape"><span class="swatch" style="background:var(--shape-c4);color:var(--shape-c4)"></span>C4 — Non-tech · non-engineering</span>
+  </div>
+  <p class="claim">The cleanest C4 adoption-versus-attribution split this log has recorded. On the Q3 FY2027 call (17 Dec 2026) CEO Keith Barr said &quot;100% of our inbound calls to our CEC and our stores are being handled by AI&quot; and, on the Salient platform, &quot;I think it&#x27;s 60%, Jon, of our first collection calls are being done by AI&quot;. In the same call CFO Enrique Mayor-Mora gave the headcount: customer experience centre staffing &quot;peaked in that staffing over 3,000 associates&quot; a couple of years ago and &quot;We ended this quarter with 900 associates&quot;, which &quot;represents a 30% decrease over last year&quot; - and attributed it to &quot;investments in technology and efficiency improvements&quot;, not to AI. The `$200m` savings target was explicitly placed in the &quot;Run Lean pillar&quot;, not attributed to AI. Adjusted SG&amp;A was `$583m`, up `3%`; revenue `$6.7bn`, up `15.3%`; retail used units `193,935`, up `14.4%`.</p>
+  <dl class="fields"><dt>Mechanism</dt><dd>Third-party conversational AI answers all inbound calls to CarMax&#x27;s customer experience centre and stores, and the Salient platform handles `60%` of first collection calls. The labour line follows: a contact-centre establishment that peaked above 3,000 associates now stands at 900.</dd><dt>Why this shape</dt><dd>C4 - non-tech sector, non-engineering function, the cell this log weights most heavily, and it sits squarely in METHOD trap 4 (headcount with many parents). The adoption metric is absolute and unambiguous (`100%` of inbound calls), the headcount delta is specific (`3,000+` to `900`, `-30%` year on year), and management did not join them: the CFO credited &#x27;technology and efficiency improvements&#x27; generically and parked the `$200m` under Run Lean. Barr&#x27;s own AI remarks came in the same exchange but were framed as taking cost out &#x27;on a sustainable basis&#x27;. No revenue reading: asked about agentic shopping, Barr said only &quot;I think we&#x27;re incredibly well-placed&quot; and &quot;how do you show up to the LLMs?&quot;, and credited traffic and conversion to pricing, selection and the FTC transparency rules - not to AI. Logged once, in the cost ledger.</dd><dt>Status</dt><dd><strong>DISCLOSED</strong> — realized and reported</dd><dt>Source</dt><dd><strong>Tier A</strong> — Primary and accountable — filing, transcript, formal guidance<br><a href="https://fool.com/earnings/call-transcripts/2026/12/17/carmax-kmx-q3-2027-earnings-call-transcript" rel="noopener">Q3 FY2027 earnings call transcript, 2026-12-17</a></dd><dt>Falsifier</dt><dd>Either a later call attributes a named dollar amount of the Run Lean savings to AI call handling, or CEC headcount stops falling while AI call share stays at 100% - which would mean the `3,000`-to-`900` move had other parents, as the CFO&#x27;s own wording allows.</dd><dt>Confidence</dt><dd><strong>high</strong> — Tier A transcript retrieved this run, two executives, four separately quoted figures, and the attribution gap is a direct quotation rather than an inference.</dd></dl>
+</article>
+
+<footer>
+  <p>Built from <code>data/log.json</code> by <code>build.py</code>. Method and inclusion bar:
+  <a href="../METHOD.md">METHOD.md</a>. Every figure traces to a dated source; nothing is
+  reconstructed from memory.</p>
+</footer>
+</div>
+<script>
+(function () {
+  var root = document.documentElement;
+  var tbtn = document.getElementById('themebtn');
+  if (tbtn) tbtn.addEventListener('click', function () {
+    var dark = getComputedStyle(root).getPropertyValue('color-scheme').trim() === 'dark';
+    root.setAttribute('data-theme', dark ? 'light' : 'dark');
+  });
+
+  var vbtn = document.getElementById('viewbtn');
+  var tv = document.getElementById('tableview');
+  var cardsWrap = document.getElementById('cards');
+  if (vbtn && tv && cardsWrap) vbtn.addEventListener('click', function () {
+    var showTable = tv.hasAttribute('hidden');
+    if (showTable) { tv.removeAttribute('hidden'); cardsWrap.setAttribute('hidden', ''); vbtn.textContent = 'Card view'; }
+    else { tv.setAttribute('hidden', ''); cardsWrap.removeAttribute('hidden'); vbtn.textContent = 'Table view'; }
+  });
+
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip[data-filter]'));
+  function apply(f) {
+    chips.forEach(function (c) { c.setAttribute('aria-pressed', String(c.dataset.filter === f)); });
+    document.querySelectorAll('article.card').forEach(function (el) {
+      var ok = f === 'all'
+        || (f === 'counter' && el.dataset.counter === '1')
+        || el.dataset.shape === f;
+      el.style.display = ok ? '' : 'none';
+    });
+    document.querySelectorAll('.appendix-rule').forEach(function (r) {
+      var sel = 'article.card[data-ledger="' + r.dataset.ledger + '"]';
+      var any = false;
+      var n = r.nextElementSibling;
+      while (n && n.matches(sel)) {
+        if (n.style.display !== 'none') { any = true; break; }
+        n = n.nextElementSibling;
+      }
+      r.style.display = any ? '' : 'none';
+    });
+    document.querySelectorAll('.daygroup').forEach(function (g) {
+      var any = Array.prototype.slice.call(g.querySelectorAll('article.card'))
+        .some(function (el) { return el.style.display !== 'none'; });
+      g.style.display = (f === 'all' || any) ? '' : 'none';
+    });
+  }
+  chips.forEach(function (c) { c.addEventListener('click', function () { apply(c.dataset.filter); }); });
+})();
+</script>
+</body>
+</html>
